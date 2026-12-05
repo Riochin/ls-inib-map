@@ -223,15 +223,15 @@
     },
     "3ec1f3534a2a": {
       "source": "admin",
-      "note": "福井レジャーランド板垣 ピン位置修正（Issue #81）。住所ジオコードが南へズレていたのを店名ROOFTOP（下馬3丁目・交差点付近）へ補正。@kiyo_general。ラスサバ2台・イニブ18台・喫煙所あり（Issue #123/#134）。v2.3.5: 配信台/録画台をタイトル別化。Issue #166で再報告（録画ラスサバなし/イニブ不明・配信ラスサバなし/イニブ不明、SNS未記入＝未確認）。ラスサバ側を反映、イニブ側は不明のまま。Issue #473（SNS未記入・未確認）: 録画台(ラスサバ)あり（旧値: なし→新報告を採用）。喫煙所あり・配信台(ラスサバ)なしは既存値と一致、イニブの録画/配信は不明のため据置。Issue #520（SNS提供=確定・お礼不可）: 営業時間10:00〜24:00・フロア ワンフロア（新規）。喫煙所あり・録画台(ラスサバ)あり・配信台(ラスサバ)なしは既存値と一致（録画台(ラスサバ)はSNS提供で確定扱いに）、イニブの録画/配信は不明のため据置。",
-      "updatedAt": "2026-11-03",
+      "note": "福井レジャーランド板垣 ピン位置修正（Issue #81）。住所ジオコードが南へズレていたのを店名ROOFTOP（下馬3丁目・交差点付近）へ補正。@kiyo_general。ラスサバ2台・イニブ18台・喫煙所あり（Issue #123/#134）。v2.3.5: 配信台/録画台をタイトル別化。Issue #166で再報告（録画ラスサバなし/イニブ不明・配信ラスサバなし/イニブ不明、SNS未記入＝未確認）。ラスサバ側を反映、イニブ側は不明のまま。Issue #473（SNS未記入・未確認）: 録画台(ラスサバ)あり（旧値: なし→新報告を採用）。喫煙所あり・配信台(ラスサバ)なしは既存値と一致、イニブの録画/配信は不明のため据置。Issue #520（SNS提供=確定・お礼不可）: 営業時間10:00〜24:00・フロア ワンフロア（新規）。喫煙所あり・録画台(ラスサバ)あり・配信台(ラスサバ)なしは既存値と一致（録画台(ラスサバ)はSNS提供で確定扱いに）、イニブの録画/配信は不明のため据置。 Issue #554/#556 @KELENMYE(SNS提供=確定・#554お礼可/#556お礼不可): イニブ16台＋ライブモニター2台（旧値: 18→新報告を採用）・ラスサバ2台・録画台(ラスサバ/イニブ)あり・配信台(ラスサバ)なし/(イニブ)あり。営業時間/フロア/喫煙所は既存値と一致。",
+      "updatedAt": "2026-12-05",
       "lat": 36.0422008,
       "lng": 136.2336664,
       "businessHours": "10:00〜24:00",
       "floor": "ワンフロア",
       "machineCounts": {
         "jojo-ls": 2,
-        "gundam-exvs": 18
+        "gundam-exvs": 16
       },
       "countBaselines": {
         "jojo-ls": 2,
@@ -240,12 +240,13 @@
       "smoking": "yes",
       "hasRecordingByGame": {
         "jojo-ls": "yes",
-        "gundam-exvs": "unknown"
+        "gundam-exvs": "yes"
       },
       "hasStreamingByGame": {
         "jojo-ls": "no",
-        "gundam-exvs": "unknown"
-      }
+        "gundam-exvs": "yes"
+      },
+      "remarks": "イニブは16台＋ライブモニター2台です（6台列と5台＋5台列それぞれにライブモニター各1台を接続、いずれも録画可）。配信台は店舗奥側の5台列の一番奥にあります。"
     },
     "40beebc2cba3": {
       "source": "user-report",
@@ -699,14 +700,29 @@
     },
     "c2a6953ae8f9": {
       "source": "admin",
-      "note": "GiGO スマーク伊勢崎 イニブ台数修正（マップ3台→実際2台, Issue #75）。@UrUshihara_M。",
-      "updatedAt": "2026-06-10",
+      "note": "GiGO スマーク伊勢崎 イニブ台数修正（マップ3台→実際2台, Issue #75）。@UrUshihara_M。 Issue #564（SNS未記入・未確認）: フロア(イニブ)3階・録画台/配信台(イニブ)なし。位置ズレ報告（ピンの建物は正しいが筐体は施設西側の最南西の角）はremarksに記載、座標は据置。",
+      "updatedAt": "2026-12-05",
       "machineCounts": {
         "gundam-exvs": 2
       },
       "countBaselines": {
         "gundam-exvs": 3
-      }
+      },
+      "floorByGame": {
+        "gundam-exvs": "3階"
+      },
+      "hasRecordingByGame": {
+        "gundam-exvs": "no"
+      },
+      "hasStreamingByGame": {
+        "gundam-exvs": "no"
+      },
+      "attributeSources": {
+        "floor": "user-report",
+        "hasRecordingByGame": "user-report",
+        "hasStreamingByGame": "user-report"
+      },
+      "remarks": "筐体は施設内（くの字型）の西側、最も南西の角にあるとの報告があります。"
     },
     "c5cf6ac3661e": {
       "source": "admin",
@@ -750,14 +766,26 @@
     },
     "cf6a353b751e": {
       "source": "admin",
-      "note": "GiGO 福井 イニブ筐体4台＋リプレイ1台（公式5→筐体4, Issue #79）。@kiyo_general。メンション不可（お礼希望なし）。",
-      "updatedAt": "2026-06-12",
+      "note": "GiGO 福井 イニブ筐体4台＋リプレイ1台（公式5→筐体4, Issue #79）。@kiyo_general。メンション不可（お礼希望なし）。 Issue #552/#553 @KELENMYE(SNS提供=確定・お礼不可): 営業時間6:00〜24:00（#553。旧報告#552: 平日10:00〜24:00/休日9:00〜24:00→新報告を採用）・フロア(イニブ)ワンフロア（2階）・喫煙所あり・録画台/配信台(イニブ)なし・イニブ4台は既存値と一致。",
+      "updatedAt": "2026-12-05",
       "machineCounts": {
         "gundam-exvs": 4
       },
       "countBaselines": {
         "gundam-exvs": 5
-      }
+      },
+      "businessHours": "6:00〜24:00",
+      "smoking": "yes",
+      "floorByGame": {
+        "gundam-exvs": "ワンフロア（2階）"
+      },
+      "hasRecordingByGame": {
+        "gundam-exvs": "no"
+      },
+      "hasStreamingByGame": {
+        "gundam-exvs": "no"
+      },
+      "remarks": "イニブは店舗北側（金沢方向）のボウリングレーン裏側にあります（南側＝福井市街地方向のビデオゲームコーナーではありません）。"
     },
     "d3d5ea015d5f": {
       "source": "user-report",
@@ -1627,9 +1655,9 @@
       "attributeSources": {
         "payments": "user-report"
       },
-      "note": "GiGO 西葛西 Issue #262 @Hiv-altermanOB(SNS提供=確定・お礼可): 営業10:00〜翌1:00・フロア(イニブ)2階・喫煙所あり・録画台(イニブ)なし・配信台(イニブ)なし。2026-07-03 追加報告（Issue #279, SNS未記入・未確認）で決済手段を追加。他項目は既存admin確認値と一致のため据え置き。Issue #419 @Hiv_altermanOB(SNS提供=確定・お礼可): イニブ台数11(筐体10台+ライブモニター1台、公式12台との差分1台の内訳は不明)。営業時間/フロア/喫煙所/決済/録画台/配信台は既報と一致のため据え置き。",
-      "updatedAt": "2026-08-27",
-      "remarks": "イニブは筐体10台＋ライブモニター1台の計11台稼働を確認しています（公式表記12台との差分1台の内訳は不明です）。",
+      "note": "GiGO 西葛西 Issue #262 @Hiv-altermanOB(SNS提供=確定・お礼可): 営業10:00〜翌1:00・フロア(イニブ)2階・喫煙所あり・録画台(イニブ)なし・配信台(イニブ)なし。2026-07-03 追加報告（Issue #279, SNS未記入・未確認）で決済手段を追加。他項目は既存admin確認値と一致のため据え置き。Issue #419 @Hiv_altermanOB(SNS提供=確定・お礼可): イニブ台数11(筐体10台+ライブモニター1台、公式12台との差分1台の内訳は不明)。営業時間/フロア/喫煙所/決済/録画台/配信台は既報と一致のため据え置き。 Issue #561 @Hiv_altermanOB(SNS提供=確定・お礼可): 録画台(イニブ)あり（旧値: なし→新報告を採用、12/1録画機設置）。Issue #563（SNS未記入・未確認）: 12/3更新で録画機2台（ターミナル接続1+筐体直結1）、他項目は既存値と一致のため据置。",
+      "updatedAt": "2026-12-05",
+      "remarks": "イニブは筐体10台＋ライブモニター1台の計11台稼働を確認しています（公式表記12台との差分1台の内訳は不明です）。録画機は2台設置されています（ターミナル接続1台、筐体直結1台）。筐体直結の録画機はゲーム音のみの録画が可能で、通常は配信台でしか撮れないトレーニングモードの撮影に向くとの報告があります。",
       "businessHours": "10:00〜翌1:00",
       "floorByGame": {
         "gundam-exvs": "2階"
@@ -1651,7 +1679,7 @@
         "gundam-exvs": 12
       },
       "hasRecordingByGame": {
-        "gundam-exvs": "no"
+        "gundam-exvs": "yes"
       },
       "hasStreamingByGame": {
         "gundam-exvs": "no"
@@ -2942,6 +2970,104 @@
       "hasRecordingByGame": {
         "gundam-exvs": "yes"
       }
+    },
+    "a3345c644127": {
+      "source": "admin",
+      "businessHours": "10:00〜24:00",
+      "floorByGame": {
+        "gundam-exvs": "6F"
+      },
+      "smoking": "no",
+      "machineCounts": {
+        "gundam-exvs": 9
+      },
+      "countBaselines": {
+        "gundam-exvs": 9
+      },
+      "hasRecordingByGame": {
+        "gundam-exvs": "yes"
+      },
+      "hasStreamingByGame": {
+        "gundam-exvs": "no"
+      },
+      "remarks": "イニブは筐体8台＋ターミナル1台の計9台です。録画機は直近（1〜2か月以内）に追加されたようです。",
+      "note": "ラウンドワンスタジアムダイバーシティ東京プラザ Issue #560 @Hiv_altermanOB(SNS提供=確定・お礼可): イニブ9台(筐体8+ターミナル1)・営業10:00〜24:00・フロア6F・喫煙所なし・録画台(イニブ)あり・配信台(イニブ)なし。",
+      "updatedAt": "2026-12-05"
+    },
+    "4abedbaa3687": {
+      "source": "user-report",
+      "remarks": "筐体が撤去されたとの報告があります（未確認）。",
+      "note": "GiGO 調布 Issue #558（SNS未記入・未確認）: 閉店・移設報告「撤去」のみ。詳細不明のため閉店フラグ・台数は据置、remarksのみ。",
+      "updatedAt": "2026-12-05"
+    },
+    "3a1c5006d51a": {
+      "source": "admin",
+      "businessHours": "10:00〜24:00",
+      "floorByGame": {
+        "gundam-exvs": "ワンフロア"
+      },
+      "smoking": "yes",
+      "machineCounts": {
+        "gundam-exvs": 4
+      },
+      "countBaselines": {
+        "gundam-exvs": 5
+      },
+      "hasRecordingByGame": {
+        "gundam-exvs": "no"
+      },
+      "hasStreamingByGame": {
+        "gundam-exvs": "no"
+      },
+      "remarks": "イニブは4台＋ライブモニター1台です。",
+      "note": "GiGO 武生 Issue #555 @KELENMYE(SNS提供=確定・お礼不可): イニブ4台+ライブモニター1台(公式5)・営業10:00〜24:00・フロアワンフロア・喫煙所あり・録画台/配信台(イニブ)なし。",
+      "updatedAt": "2026-12-05"
+    },
+    "15221ecd6288": {
+      "source": "user-report",
+      "businessHours": "9:00〜24:00",
+      "floorByGame": {
+        "gundam-exvs": "4F"
+      },
+      "smoking": "no",
+      "hasRecordingByGame": {
+        "gundam-exvs": "yes"
+      },
+      "hasStreamingByGame": {
+        "gundam-exvs": "yes"
+      },
+      "note": "イミグランデ溝口2 Issue #549（SNS未記入・未確認）: 営業9:00〜24:00・フロア(イニブ)4F・喫煙所なし・録画台/配信台(イニブ)あり。",
+      "updatedAt": "2026-12-05"
+    },
+    "c618ee9dbaba": {
+      "source": "user-report",
+      "floorByGame": {
+        "gundam-exvs": "3F"
+      },
+      "hasRecordingByGame": {
+        "gundam-exvs": "yes"
+      },
+      "hasStreamingByGame": {
+        "gundam-exvs": "no"
+      },
+      "note": "アピナ八王子みなみ野 Issue #547（SNS未記入・未確認）: フロア(イニブ)3F・録画台(イニブ)あり・配信台(イニブ)なし。",
+      "updatedAt": "2026-12-05"
+    },
+    "8dcaeca955a3": {
+      "source": "user-report",
+      "businessHours": "10:00〜23:00",
+      "floor": "2F",
+      "machineCounts": {
+        "jojo-ls": 4,
+        "gundam-exvs": 4
+      },
+      "countBaselines": {
+        "jojo-ls": 7,
+        "gundam-exvs": 6
+      },
+      "remarks": "店舗の営業は23:00まで（土曜は23:30まで）。ラスサバは22:15まで（土曜は23:15まで）の稼働です。",
+      "note": "エースレーン堅田 Issue #545（SNS未記入・未確認）: ラスサバ4台・イニブ4台・営業10:00〜23:00・フロア2F。ラスサバの稼働時間差は remarks に記載。",
+      "updatedAt": "2026-12-05"
     }
   }
 }
