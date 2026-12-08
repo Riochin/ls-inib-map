@@ -1,12 +1,10 @@
 import { describe, it, expect, vi, afterEach } from 'vitest'
 
 const initMock = vi.fn()
-const replayIntegrationMock = vi.fn(() => ({ name: 'Replay' }))
 const captureRouterTransitionStartMock = vi.fn()
 
 vi.mock('@sentry/nextjs', () => ({
   init: initMock,
-  replayIntegration: replayIntegrationMock,
   captureRouterTransitionStart: captureRouterTransitionStartMock,
 }))
 
@@ -30,6 +28,15 @@ describe('instrumentation-client', () => {
     const config = initMock.mock.calls[0][0]
     expect(config.dsn).toBe('https://example.ingest.sentry.io/1')
     expect(config.sendDefaultPii).toBe(false)
+  })
+
+  it('Session Replay は設定しない', async () => {
+    vi.stubEnv('NEXT_PUBLIC_SENTRY_DSN', 'https://example.ingest.sentry.io/1')
+    await import('../instrumentation-client')
+    const config = initMock.mock.calls[0][0]
+    expect(config.integrations).toBeUndefined()
+    expect(config.replaysSessionSampleRate).toBeUndefined()
+    expect(config.replaysOnErrorSampleRate).toBeUndefined()
   })
 
   it('user 情報が付与されたイベントは beforeSend で除去する', async () => {
