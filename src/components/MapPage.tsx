@@ -59,39 +59,26 @@ export function MapPage() {
 
   const addressIndex = useMemo(() => buildAddressIndex(stores), [])
 
-  // 開くタブを復元する。URL（?game=、共有/ブックマーク用）を localStorage（前回の選択）より
-  // 優先する。どちらも無ければ既定の「すべて」のまま。初回ハイドレーションは SSR と同じ
-  // 'all' で一致させ、描画前に走る useLayoutEffect で差し替えることで FOUC を防ぐ。
+  // 見ている状態（ゲームタブ・絞り込み条件・開く店）を、表示前に一度だけ復元する（ADR-0010）。
+  // - なぜ effect か: トップは静的生成なので、初回ハイドレーションは SSR と同じ既定値で一致させ、
+  //   描画前に走る useLayoutEffect で差し替える。こうすると既定値の画面が一瞬見える（FOUC）ことがない。
+  // - 優先順位: URL（共有リンク・ブックマーク）→ localStorage（前回の選択）→ 既定値。
+  //   絞り込み条件は URL に1つでもあれば前回の条件を混ぜず、不正値は項目単位で捨てる。
+  //   `?store=` の存在しない ID は開かない（開閉の URL への書き戻しは MapView が行う）。
+  // - 3つは互いに独立しているので、1つが見つからなくても他の復元は続ける（早期 return しない）。
   useIsomorphicLayoutEffect(() => {
-    const fromUrl = parseFilterFromSearch(window.location.search)
-    if (fromUrl) {
-      setActiveFilter(fromUrl)
-      return
-    }
-    const saved = loadSavedFilter()
-    if (saved) setActiveFilter(saved)
-  }, [])
+    const search = window.location.search
 
-  // 絞り込み条件（地方/都県/設備/充実度）を復元する。タブと同じく URL（共有リンク）を
-  // localStorage（前回の条件）より優先する。URL に条件が1つでもあれば前回の条件は混ぜない。
-  // 不正値は項目単位で捨てる。どちらも無ければ既定の空フィルタのまま（ADR-0010）。
-  useIsomorphicLayoutEffect(() => {
-    const fromUrl = parseStoreFilterFromSearch(window.location.search, addressIndex)
-    if (fromUrl) {
-      setStoreFilter(fromUrl)
-      return
-    }
-    const saved = loadSavedStoreFilter()
-    if (saved) setStoreFilter(saved)
-  }, [addressIndex])
+    const game = parseFilterFromSearch(search) ?? loadSavedFilter()
+    if (game) setActiveFilter(game)
 
-  useIsomorphicLayoutEffect(() => {
-    // 共有リンク（?store=）の店を開く。存在しない ID は開かない（MapView が開閉を URL に書き戻す）。
-    const id = parseStoreIdFromSearch(window.location.search)
-    if (!id) return
-    const found = stores.find((s) => s.id === id)
+    const filter = parseStoreFilterFromSearch(search, addressIndex) ?? loadSavedStoreFilter()
+    if (filter) setStoreFilter(filter)
+
+    const storeId = parseStoreIdFromSearch(search)
+    const found = storeId ? stores.find((s) => s.id === storeId) : undefined
     if (found) setFocusStore(found)
-  }, [])
+  }, [addressIndex])
 
   const handleFilterChange = useCallback((filter: FilterOption) => {
     setActiveFilter(filter)
