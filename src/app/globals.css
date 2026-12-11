@@ -11,25 +11,20 @@
   }
 }
 
+/* margin / padding は Tailwind の preflight が 0 にする */
 html,
 body {
-  margin: 0;
-  padding: 0;
   height: 100%;
-  width: 100%;
   overflow: hidden;
 }
 
 /* ネイティブのスクロールバーを隠す（独自スクロールバーを重ねる要素で使う）。
-   モバイル Safari は ::-webkit-scrollbar、Firefox は scrollbar-width で消す。 */
+   標準の scrollbar-width で消す。Safari は 18.2 未満だと未対応なので ::-webkit-scrollbar も残す。 */
 .no-native-scrollbar {
-  scrollbar-width: none; /* Firefox */
-  -ms-overflow-style: none; /* 旧 Edge/IE */
+  scrollbar-width: none;
 }
 .no-native-scrollbar::-webkit-scrollbar {
-  width: 0;
-  height: 0;
-  display: none; /* WebKit (Chrome/Safari/iOS) */
+  display: none;
 }
 
 /* 現在地ボタンがエラー時に横へ伸びてメッセージ窓化するときの展開アニメーション。

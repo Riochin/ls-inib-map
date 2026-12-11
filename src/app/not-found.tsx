@@ -22,7 +22,7 @@ export default function NotFound() {
         href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700&display=swap"
         rel="stylesheet"
       />
-      <div className="h-screen overflow-y-auto bg-white text-gray-900">
+      <div className="h-dvh overflow-y-auto bg-white text-gray-900">
         <div className="mx-auto flex max-w-3xl flex-col gap-6 px-4 py-8">
           <header>
             <h1 className="text-2xl leading-snug" style={{ ...CATCH_FONT_STYLE, color: '#7B2FBE' }}>

@@ -18,7 +18,7 @@ export default function AreaLayout({ children }: { children: ReactNode }) {
         href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700&display=swap"
         rel="stylesheet"
       />
-      <div className="h-screen overflow-y-auto bg-white text-gray-900">
+      <div className="h-dvh overflow-y-auto bg-white text-gray-900">
         <div className="mx-auto max-w-3xl px-4 py-8">{children}</div>
       </div>
     </>
