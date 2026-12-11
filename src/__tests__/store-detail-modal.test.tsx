@@ -19,8 +19,7 @@ describe('StoreDetailModal — アクセシビリティ', () => {
     const html = renderToStaticMarkup(
       <StoreDetailModal store={store} onClose={noop} onOpenInfoForm={noop} />,
     )
-    const dialog = html.match(/<div[^>]*role="dialog"[^>]*>/)
-    expect(dialog?.[0]).toContain('aria-modal="true"')
+    const dialog = html.match(/<dialog[^>]*>/)
     expect(dialog?.[0]).toContain('aria-labelledby="store-detail-title"')
     expect(html).toContain('id="store-detail-title"')
   })

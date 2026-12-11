@@ -1,5 +1,16 @@
 @import "tailwindcss";
 
+/* <dialog> の UA スタイルのうち、文字色と最大寸法を打ち消す（ADR-0013）。
+   位置・幅・高さは各モーダルの Tailwind クラスで決める。preflight が margin を 0 にするので、
+   中央寄せは m-auto、下寄せシートは mt-auto を付ける。 */
+@layer base {
+  dialog {
+    color: inherit;
+    max-width: none;
+    max-height: none;
+  }
+}
+
 html,
 body {
   margin: 0;
