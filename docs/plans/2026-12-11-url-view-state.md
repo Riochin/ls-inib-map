@@ -1,5 +1,9 @@
 # 見ている状態の URL 共有 実装計画
 
+## 実装後の変更
+
+- **`?store=` の書き戻しは useEffect ではなく、店を開く・閉じるハンドラの中で書く。** 計画では開閉の state を見る useEffect で書き、共有リンクの初回の null で消さないよう ref で初回を飛ばしていた。useEffect を増やさない方針に合わせ、`MapView.tsx` の各ハンドラ（ピン・吹き出しを閉じる・地図クリック・詳細を開く／閉じる・`focusStore` の消費）から `writeStoreUrl` を呼ぶ形にした。開閉の操作があるまで誰も書かないので、初回を飛ばす ref は要らなくなった
+
 > **位置づけ:** 実装前の計画。どのファイルを、どの順で、どのコミットで触るかを先に決めておく。なぜ「何を見ているか」の3つだけを URL に載せるのか、なぜ `useSearchParams` を使わないのかは ADR-0010 に書いてあるので、ここでは繰り返さない。
 
 **Goal:** 地図ページで選んだゲームタブ・絞り込み条件・開いている店舗を URL クエリに反映し、アドレスバーをコピーするだけで同じ画面を共有できるようにする。
@@ -39,7 +43,7 @@
 |---|---|---|
 | Modify | `src/lib/filter-storage.ts` | `STORE_QUERY_PARAM = 'store'`、`parseStoreIdFromSearch(search)`、`buildStoreQueryUrl(currentUrl, storeId \| null)` を足す（null で外す。他のキーは残す） |
 | Modify | `src/components/MapPage.tsx` | 読み込み時の `?store=` の読み取りを `parseStoreIdFromSearch` に置き換える |
-| Modify | `src/components/MapView.tsx` | 吹き出し（`openStoreId`）か詳細画面（`detailStore`）のどちらかが開いている間は `?store=<id>` を書き、両方閉じたら外す。詳細画面の店を優先する。初回の描画では書かない（共有リンクで開いた直後、地図の準備ができて店を開くまでに `?store=` を消さないため） |
+| Modify | `src/components/MapView.tsx` | 吹き出し（`openStoreId`）か詳細画面（`detailStore`）のどちらかが開いている間は `?store=<id>` を書き、両方閉じたら外す。詳細画面の店を優先する。店を開く・閉じるハンドラの中で書く（共有リンクで開いた直後、地図の準備ができて店を開くまでに `?store=` を消さないため、描画をきっかけには書かない） |
 | Test | `src/__tests__/filter-storage.test.ts` | `?store=` の読み取り、付ける・外す、他のキー（`game`・絞り込み条件）を壊さないこと |
 
 **コミット分割**

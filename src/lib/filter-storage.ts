@@ -254,3 +254,26 @@ export function buildStoreFilterQueryUrl(currentUrl: string, filter: StoreFilter
 
   return `${url.pathname}${url.search}${url.hash}`
 }
+
+/** 開いている店舗の URL クエリ名（共有ボタン・地域ページのリンクと同じ `/?store=<id>`）。 */
+export const STORE_QUERY_PARAM = 'store'
+
+/** URL（`?store=`）から店舗 ID を読み出す。未指定・空では null。存在確認は呼び出し側で行う。 */
+export function parseStoreIdFromSearch(search: string): string | null {
+  const value = new URLSearchParams(search).get(STORE_QUERY_PARAM)
+  return value ? value : null
+}
+
+/**
+ * 現在の URL に対し、開いている店舗を反映した URL 文字列を組み立てる。
+ * null で `?store=` を外す。他のクエリパラメータとハッシュはそのまま維持する。
+ */
+export function buildStoreQueryUrl(currentUrl: string, storeId: string | null): string {
+  const url = new URL(currentUrl)
+  if (storeId) {
+    url.searchParams.set(STORE_QUERY_PARAM, storeId)
+  } else {
+    url.searchParams.delete(STORE_QUERY_PARAM)
+  }
+  return `${url.pathname}${url.search}${url.hash}`
+}

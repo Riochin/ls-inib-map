@@ -10,6 +10,8 @@ import {
   buildFilterQueryUrl,
   parseStoreFilterFromSearch,
   buildStoreFilterQueryUrl,
+  parseStoreIdFromSearch,
+  buildStoreQueryUrl,
 } from '@/lib/filter-storage'
 import { EMPTY_STORE_FILTER, EMPTY_FACILITY_FILTER } from '@/types/store'
 import type { StoreFilter, AddressIndex } from '@/types/store'
@@ -391,5 +393,41 @@ describe('parseStoreFilterFromSearch', () => {
 
   it('不正値だけのリンクは既定の空フィルタになる（前回の条件は混ぜない）', () => {
     expect(parseStoreFilterFromSearch('?region=foo&min=abc', URL_INDEX)).toEqual(EMPTY_STORE_FILTER)
+  })
+})
+
+describe('parseStoreIdFromSearch', () => {
+  it('?store= が無い・空なら null', () => {
+    expect(parseStoreIdFromSearch('')).toBeNull()
+    expect(parseStoreIdFromSearch('?store=')).toBeNull()
+  })
+
+  it('店舗 ID を返す', () => {
+    expect(parseStoreIdFromSearch('?game=jojo-ls&store=00456c4ef216')).toBe('00456c4ef216')
+  })
+})
+
+describe('buildStoreQueryUrl', () => {
+  it('店を開くと ?store= を付ける', () => {
+    expect(buildStoreQueryUrl('https://example.com/', 'abc')).toBe('/?store=abc')
+  })
+
+  it('別の店に切り替えると置き換える', () => {
+    expect(buildStoreQueryUrl('https://example.com/?store=abc', 'def')).toBe('/?store=def')
+  })
+
+  it('閉じると ?store= だけを外し、ゲームタブ・絞り込み条件・ハッシュは残す', () => {
+    expect(
+      buildStoreQueryUrl('https://example.com/?game=jojo-ls&store=abc&pref=%E6%9D%B1%E4%BA%AC%E9%83%BD&stream=1#x', null),
+    ).toBe('/?game=jojo-ls&pref=%E6%9D%B1%E4%BA%AC%E9%83%BD&stream=1#x')
+  })
+
+  it('タブ・絞り込みの書き込みと組み合わせても互いのキーを壊さない', () => {
+    let path = buildStoreQueryUrl('https://example.com/', 'abc')
+    path = buildFilterQueryUrl(`https://example.com${path}`, 'gundam-exvs')
+    path = buildStoreFilterQueryUrl(`https://example.com${path}`, withFilter({ facility: { openOnly: true } }))
+    expect(path).toBe('/?store=abc&game=gundam-exvs&open=1')
+    path = buildStoreQueryUrl(`https://example.com${path}`, null)
+    expect(path).toBe('/?game=gundam-exvs&open=1')
   })
 })

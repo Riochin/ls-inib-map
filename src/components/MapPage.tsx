@@ -31,6 +31,7 @@ import {
   buildFilterQueryUrl,
   parseStoreFilterFromSearch,
   buildStoreFilterQueryUrl,
+  parseStoreIdFromSearch,
 } from '@/lib/filter-storage'
 import { useIsomorphicLayoutEffect } from '@/hooks/use-isomorphic-layout-effect'
 import { usePwaLaunchTracking } from '@/hooks/use-pwa-launch-tracking'
@@ -85,7 +86,8 @@ export function MapPage() {
   }, [addressIndex])
 
   useIsomorphicLayoutEffect(() => {
-    const id = new URLSearchParams(window.location.search).get('store')
+    // 共有リンク（?store=）の店を開く。存在しない ID は開かない（MapView が開閉を URL に書き戻す）。
+    const id = parseStoreIdFromSearch(window.location.search)
     if (!id) return
     const found = stores.find((s) => s.id === id)
     if (found) setFocusStore(found)
