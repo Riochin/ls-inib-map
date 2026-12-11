@@ -1,4 +1,4 @@
-import { defineConfig } from 'vitest/config'
+import { configDefaults, defineConfig } from 'vitest/config'
 import path from 'path'
 
 export default defineConfig({
@@ -9,5 +9,7 @@ export default defineConfig({
   },
   test: {
     globals: false,
+    // .claude/worktrees/ 配下の別作業ツリーにあるテストまで拾わないようにする
+    exclude: [...configDefaults.exclude, '.claude/**'],
   },
 })
