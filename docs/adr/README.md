@@ -41,3 +41,4 @@
 | [0009](0009-override-count-baseline.md) | 台数の上書きに「その時点の公式台数」を添え、公式が変わったら上書きをやめる | Accepted | 2026-11-18 |
 | [0010](0010-view-state-in-url-query.md) | 「何を見ているか」だけを URL クエリに載せ、静的生成のまま読み書きする | Accepted | 2026-12-11 |
 | [0011](0011-descriptive-patch-pr-titles.md) | 告知なしの PR は、番号ではなく中身の分かる名前を付ける | Accepted | 2026-12-11 |
+| [0012](0012-replace-eslint-with-oxlint-and-adopt-typescript-7.md) | lint を oxlint に置き換え、TypeScript 7 へ同時に上げる | Accepted | 2026-12-11 |
