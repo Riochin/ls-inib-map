@@ -29,6 +29,6 @@ kiro のスペック駆動（要件→設計→タスクの3段階承認）は *
 ## Development Rules
 - ADR と計画の書き方はプロジェクトスキル `/lsib-adr` `/lsib-plan`（`.claude/skills/`）に従う
 - ADR は「なぜ」、計画は「どこを・どの順で・どう作るか」。同じことを両方に書かない
-- PR タイトルは `verN.N`（機能リリース・告知あり）または `N.N.N`（パッチ）。詳細は `.github/workflows/pr-title-lint.yml`
+- PR タイトルは `verN.N`（機能リリース・告知あり）か、`<種類>(<範囲>): <日本語の要約>`（告知なし。例 `refactor(form): …`）。`N.N.N` は使わない（ADR-0011）。詳細は `.github/workflows/pr-title-lint.yml`
 - パッケージ操作は pnpm のみ。dev / preview サーバーは本人が起動する
 - Follow the user's instructions precisely, and within that scope act autonomously: gather the necessary context and complete the requested work end-to-end in this run, asking questions only when essential information is missing or the instructions are critically ambiguous.

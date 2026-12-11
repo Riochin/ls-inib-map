@@ -1,9 +1,10 @@
 name: PR title lint
 
-# main へ向かう PR のタイトルをバージョン表記に固定する。
+# main へ向かう PR のタイトルの形を固定する（ADR-0011）。
 #   合格: verN.N（例 ver2.2 / 機能リリース＝告知あり）
-#         N.N.N（例 2.1.1 / パッチ＝告知なし）
-#   表記ゆれ不可: スペースや先頭 v だけ（v2.2 / ver 2.2）は弾く。
+#         <種類>(<範囲>): <要約>（例 refactor(form): 検索欄の初期化を整理 / 告知なし。範囲は省略可）
+#         種類は feat fix refactor perf docs test ci chore style revert
+#   不合格: N.N.N（パッチ番号。ADR-0011 で廃止）、スペースや先頭 v だけ（v2.2 / ver 2.2）など。
 #   免除: head が *-release のPR（告知ドラフトPR）と dependabot/* のPR（依存更新・ADR-0007）はチェック対象外。
 # 不合格はチェック失敗としてマージをブロックする。
 
@@ -31,9 +32,9 @@ jobs:
             echo "✅ 機能リリース表記 (verN.N) です。マージ後に告知チェックリストが発行されます。"
             exit 0
           fi
-          if printf '%s' "$TITLE" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$'; then
-            echo "✅ パッチ表記 (N.N.N) です。"
+          if printf '%s' "$TITLE" | grep -Eq '^(feat|fix|refactor|perf|docs|test|ci|chore|style|revert)(\([a-z0-9-]+\))?: .+'; then
+            echo "✅ 告知なしの PR です（<種類>(<範囲>): <要約>）。"
             exit 0
           fi
-          echo "::error::PRタイトルは 'verN.N'（例 ver2.2／機能リリース）または 'N.N.N'（例 2.1.1／パッチ）にしてください。スペースや先頭 v 単体は不可。現在: '$TITLE'"
+          echo "::error::PRタイトルは 'verN.N'（例 ver2.2／機能リリース・告知あり）または '<種類>(<範囲>): <要約>'（例 refactor(form): 検索欄の初期化を整理／告知なし）にしてください。種類は feat fix refactor perf docs test ci chore style revert。パッチ番号 'N.N.N' は使いません（ADR-0011）。現在: '$TITLE'"
           exit 1
