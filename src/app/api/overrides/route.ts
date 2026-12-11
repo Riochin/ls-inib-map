@@ -4,6 +4,7 @@ import path from 'node:path'
 import type { OverridesFile, OverrideEntry } from '@/types/overrides'
 import type { Store } from '@/types/store'
 import { sanitizeOverrideEntry } from '@/lib/override-entry'
+import { OVERRIDES_PATH, readOverrides } from '@/lib/overrides-file'
 import { syncCountBaselines } from '@/lib/count-baseline'
 
 /**
@@ -17,7 +18,6 @@ import { syncCountBaselines } from '@/lib/count-baseline'
 
 export const dynamic = 'force-dynamic'
 
-const OVERRIDES_PATH = path.join(process.cwd(), 'src', 'data', 'overrides.json')
 // 上書き前の公式データ（@/data/stores は上書き適用済みなので基準値には使えない）
 const STORES_PATH = path.join(process.cwd(), 'src', 'data', 'stores.json')
 
@@ -86,25 +86,6 @@ function stampUpdatedAt(next: OverridesFile, current: OverridesFile, now: string
     overrides[id] = updatedAt ? { ...entry, updatedAt } : entry
   }
   return { overrides }
-}
-
-async function readOverrides(): Promise<OverridesFile> {
-  try {
-    const raw = await fs.readFile(OVERRIDES_PATH, 'utf-8')
-    const parsed = JSON.parse(raw)
-    if (!parsed || typeof parsed !== 'object') return { overrides: {} }
-    const overridesRaw = (parsed as Record<string, unknown>).overrides
-    if (!overridesRaw || typeof overridesRaw !== 'object') return { overrides: {} }
-    // 1件の不正エントリでファイル全体を破棄しないよう、個別にスキップする
-    const overrides: Record<string, OverrideEntry> = {}
-    for (const [id, entryRaw] of Object.entries(overridesRaw as Record<string, unknown>)) {
-      const entry = sanitizeOverrideEntry(entryRaw)
-      if (entry) overrides[id] = entry
-    }
-    return { overrides }
-  } catch {
-    return { overrides: {} }
-  }
 }
 
 /** 本文の `confirmIds`（任意・店舗IDの配列）。形が不正なら null。 */

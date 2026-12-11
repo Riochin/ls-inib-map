@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import { stores } from '@/data/stores'
 import { filterStoresByKeyword } from '@/lib/filter'
 import { getGameLabel, getCountSourceInfo, getThemeByKey } from '@/lib/marker-color'
@@ -125,8 +125,9 @@ function formatOfficial(n: number): string {
   return n > 0 ? `${n}台` : '台数なし'
 }
 
-export function OverridesAdmin() {
-  const [file, setFile] = useState<OverridesFile>({ overrides: {} })
+export function OverridesAdmin({ initialFile }: { initialFile: OverridesFile }) {
+  // 初期データはページ（サーバー）で overrides.json を読んで渡す
+  const [file, setFile] = useState<OverridesFile>(initialFile)
   const [query, setQuery] = useState('')
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const [form, setForm] = useState<FormState>(emptyForm())
@@ -148,13 +149,6 @@ export function OverridesAdmin() {
     const [, m, d] = previewDate.split('-')
     return `${Number(m)}/${Number(d)}`
   }, [previewDate])
-
-  useEffect(() => {
-    fetch('/api/overrides')
-      .then((r) => r.json())
-      .then((data: OverridesFile) => setFile(data?.overrides ? data : { overrides: {} }))
-      .catch(() => setStatus('overrides.json の読み込みに失敗しました'))
-  }, [])
 
   const results = useMemo(() => {
     if (!query.trim()) return []
