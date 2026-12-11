@@ -435,8 +435,7 @@ const TRACK_INSET_TOP = 64
 const TRACK_INSET_BOTTOM = 16
 
 function ScrollArea({ children }: { children: ReactNode }) {
-  const scrollRef = useRef<HTMLDivElement>(null)
-  const contentRef = useRef<HTMLDivElement>(null)
+  const scrollRef = useRef<HTMLDivElement | null>(null)
   const [thumb, setThumb] = useState({ height: 0, top: 0, visible: false })
   // ドラッグ開始時のポインタ位置と scrollTop を保持（ドラッグ中の追従に使う）
   const drag = useRef<{ startY: number; startScroll: number } | null>(null)
@@ -456,58 +455,56 @@ function ScrollArea({ children }: { children: ReactNode }) {
     setThumb({ height, top, visible: true })
   }, [])
 
-  // スクロール／リサイズ／中身の高さ変化（開閉）に追従
-  useEffect(() => {
-    const el = scrollRef.current
-    if (!el) return
-    update()
-    el.addEventListener('scroll', update, { passive: true })
-    // el = ビューポート高さの変化（端末リサイズ）、content = 中身の高さ変化（開閉・ページ切替）に追従
-    const ro = new ResizeObserver(update)
-    ro.observe(el)
-    if (contentRef.current) ro.observe(contentRef.current)
-    return () => {
-      el.removeEventListener('scroll', update)
-      ro.disconnect()
-    }
-  }, [update])
+  // リサイズ／中身の高さ変化（開閉）に追従。スクロールへの追従は onScroll で受ける。
+  // React 19 の「cleanup を返す ref コールバック」で、要素が付いたときに監視を始め、外れたときに止める。
+  // update は安定しているので、この ref コールバックも再描画のたびには呼び直されない。
+  const attachScroll = useCallback(
+    (el: HTMLDivElement) => {
+      scrollRef.current = el
+      update()
+      // el = ビューポート高さの変化（端末リサイズ）、中身 = 中身の高さ変化（開閉・ページ切替）に追従
+      const ro = new ResizeObserver(update)
+      ro.observe(el)
+      if (el.firstElementChild) ro.observe(el.firstElementChild)
+      return () => {
+        ro.disconnect()
+        scrollRef.current = null
+      }
+    },
+    [update],
+  )
 
-  // つまみのドラッグでスクロール（ポインタ移動を scrollTop に換算）
-  useEffect(() => {
-    function onMove(e: globalThis.PointerEvent) {
-      const el = scrollRef.current
-      const d = drag.current
-      if (!el || !d) return
-      const { scrollHeight, clientHeight } = el
-      const track = clientHeight - TRACK_INSET_TOP - TRACK_INSET_BOTTOM
-      const height = Math.max(MIN_THUMB, (clientHeight / scrollHeight) * track)
-      const maxTop = track - height
-      if (maxTop <= 0) return
-      const perPx = (scrollHeight - clientHeight) / maxTop
-      el.scrollTop = d.startScroll + (e.clientY - d.startY) * perPx
-    }
-    function onUp() {
-      drag.current = null
-    }
-    window.addEventListener('pointermove', onMove)
-    window.addEventListener('pointerup', onUp)
-    return () => {
-      window.removeEventListener('pointermove', onMove)
-      window.removeEventListener('pointerup', onUp)
-    }
-  }, [])
-
-  const onThumbDown = (e: ReactPointerEvent) => {
+  // つまみのドラッグでスクロール（ポインタ移動を scrollTop に換算）。
+  // つまみにポインタをキャプチャさせるので、つまみの外へ動かしてもつまみの onPointerMove に届く。
+  const onThumbDown = (e: ReactPointerEvent<HTMLDivElement>) => {
     const el = scrollRef.current
     if (!el) return
     drag.current = { startY: e.clientY, startScroll: el.scrollTop }
+    e.currentTarget.setPointerCapture(e.pointerId)
     e.preventDefault()
+  }
+
+  const onThumbMove = (e: ReactPointerEvent<HTMLDivElement>) => {
+    const el = scrollRef.current
+    const d = drag.current
+    if (!el || !d) return
+    const { scrollHeight, clientHeight } = el
+    const track = clientHeight - TRACK_INSET_TOP - TRACK_INSET_BOTTOM
+    const height = Math.max(MIN_THUMB, (clientHeight / scrollHeight) * track)
+    const maxTop = track - height
+    if (maxTop <= 0) return
+    const perPx = (scrollHeight - clientHeight) / maxTop
+    el.scrollTop = d.startScroll + (e.clientY - d.startY) * perPx
+  }
+
+  const onThumbUp = () => {
+    drag.current = null
   }
 
   return (
     <div className="relative flex-1 min-h-0">
-      <div ref={scrollRef} className="no-native-scrollbar h-full overflow-y-auto px-5 pt-5 pb-2">
-        <div ref={contentRef}>{children}</div>
+      <div ref={attachScroll} onScroll={update} className="no-native-scrollbar h-full overflow-y-auto px-5 pt-5 pb-2">
+        <div>{children}</div>
       </div>
       {/* 独自スクロールバー（中身が溢れる時だけ表示）。サイトのテーマ色（紫）に合わせる。
           トラック高さ＝clientHeight に合わせる */}
@@ -518,6 +515,9 @@ function ScrollArea({ children }: { children: ReactNode }) {
         >
           <div
             onPointerDown={onThumbDown}
+            onPointerMove={onThumbMove}
+            onPointerUp={onThumbUp}
+            onPointerCancel={onThumbUp}
             className="pointer-events-auto absolute right-0 w-1 rounded-full bg-purple-400/80 hover:bg-purple-500 active:bg-purple-600 transition-colors cursor-grab active:cursor-grabbing touch-none"
             style={{ height: thumb.height, top: thumb.top }}
             aria-hidden="true"
