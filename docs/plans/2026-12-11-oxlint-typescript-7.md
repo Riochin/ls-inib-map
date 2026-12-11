@@ -5,6 +5,7 @@
 - **ファイル計画と順序は計画どおり。** 未決事項の 1 つ目は決着した。パネル内の `useState(() => new Date())` で `react/purity` は出なくなり、本人案（呼び出し側で state を作る）への切り替えは不要だった
 - **確認の結果。** `pnpm lint` は error 0・warning 10（見込みどおり）、所要は約 0.1 秒。`pnpm exec tsc --noEmit` は TS 7.0.2 でエラー 0（約 0.5 秒）。`pnpm build` も通り、型チェックの段は 410ms、`/` は静的（○）のまま、`tsconfig.json`・`next-env.d.ts` は書き換わらなかった。ブラウザでの確認はまだ（本人に依頼）
 - **`pnpm test` は `.claude/worktrees/` 配下の別作業ツリーのテストまで拾う。** そのため素のままでは 273 件失敗する（今回の変更とは無関係で、すべて別作業ツリー側の失敗）。計画にはなかったが、`vitest.config.ts` の `test.exclude` に `.claude/**` を足した（vitest の既定の除外は残す）。素の `pnpm test` で本体の 72 ファイル・823 件だけが走り、すべて通る
+- **行単位の抑止が oxlint では届かないことがある。** PR 中に main へ入った #586 の `use-modal-a11y.ts` で、`react-hooks/preserve-manual-memoization` の `eslint-disable-next-line` が効かず error になった。ESLint は `useCallback` の行で報告するが、oxlint は依存配列の行で報告するため。`eslint-disable` / `eslint-enable` の範囲指定に変えて解消した。React Compiler 系のルールを抑止するときは、範囲指定を使うと安全
 - **ADR の番号と PR の出し方。** 作業中に #581 がマージされ、ADR-0011 は PR タイトルの規則に使われた。そのため、この判断は ADR-0012 に振り直した。PR タイトルも `N.N.N` ではなく、ADR-0011 の `<種類>(<範囲>): <要約>` にした。PR はこのセッションで出した。コミットは PR 前に 4 件へまとめた（ADR・計画・steering の docs／pair-schedule の refactor／oxlint と vitest の除外／TS 7）
 
 > **位置づけ:** 実装前の計画。どのファイルを、どの順で、どのコミットで触るかを先に決めておく。なぜ ESLint をやめて TS 7 と同時に移るのかは ADR-0012 に書いてあるので、ここでは繰り返さない。

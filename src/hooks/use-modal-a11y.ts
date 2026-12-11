@@ -73,10 +73,11 @@ export function useModalA11y<T extends HTMLElement = HTMLDivElement>({
   // ref コールバック（cleanup つき）は lint 上 Effect と見なされないため、次の2ルールを抑止する。
   // - preserve-manual-memoization: handleClose を依存に入れると描画のたびに付け直してしまうので、依存は空のままにする
   // - rules-of-hooks: handleClose を呼ぶのは keydown ハンドラの中だけで、描画中には呼ばない
-  // eslint-disable-next-line react-hooks/preserve-manual-memoization -- 上記理由
+  /* eslint-disable react-hooks/preserve-manual-memoization -- 上記理由（oxlint は依存配列の行で報告するため、行単位ではなく範囲で抑止する） */
   return useCallback((dialog: T | null) => {
     if (!dialog) return
     // eslint-disable-next-line react-hooks/rules-of-hooks -- 上記理由
     return attachModalA11y(dialog, () => handleClose())
   }, [])
+  /* eslint-enable react-hooks/preserve-manual-memoization */
 }
