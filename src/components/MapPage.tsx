@@ -29,6 +29,9 @@ import {
   saveStoreFilter,
   parseFilterFromSearch,
   buildFilterQueryUrl,
+  parseStoreFilterFromSearch,
+  buildStoreFilterQueryUrl,
+  parseStoreIdFromSearch,
 } from '@/lib/filter-storage'
 import { useIsomorphicLayoutEffect } from '@/hooks/use-isomorphic-layout-effect'
 import { usePwaLaunchTracking } from '@/hooks/use-pwa-launch-tracking'
@@ -69,14 +72,22 @@ export function MapPage() {
     if (saved) setActiveFilter(saved)
   }, [])
 
-  // 前回の絞り込み条件（地方/都県/設備/充実度）を復元。破損・未保存時は既定の空フィルタのまま。
+  // 絞り込み条件（地方/都県/設備/充実度）を復元する。タブと同じく URL（共有リンク）を
+  // localStorage（前回の条件）より優先する。URL に条件が1つでもあれば前回の条件は混ぜない。
+  // 不正値は項目単位で捨てる。どちらも無ければ既定の空フィルタのまま（ADR-0010）。
   useIsomorphicLayoutEffect(() => {
+    const fromUrl = parseStoreFilterFromSearch(window.location.search, addressIndex)
+    if (fromUrl) {
+      setStoreFilter(fromUrl)
+      return
+    }
     const saved = loadSavedStoreFilter()
     if (saved) setStoreFilter(saved)
-  }, [])
+  }, [addressIndex])
 
   useIsomorphicLayoutEffect(() => {
-    const id = new URLSearchParams(window.location.search).get('store')
+    // 共有リンク（?store=）の店を開く。存在しない ID は開かない（MapView が開閉を URL に書き戻す）。
+    const id = parseStoreIdFromSearch(window.location.search)
     if (!id) return
     const found = stores.find((s) => s.id === id)
     if (found) setFocusStore(found)
@@ -94,6 +105,8 @@ export function MapPage() {
   const handleApplyStoreFilter = useCallback((filter: StoreFilter) => {
     setStoreFilter(filter)
     saveStoreFilter(filter)
+    // 絞り込み条件を URL に反映する（共有・ブックマーク用）。タブと同じく履歴は積まない。
+    window.history.replaceState(null, '', buildStoreFilterQueryUrl(window.location.href, filter))
   }, [])
 
   // モーダル内のリアルタイム件数。適用前のドラフト条件を本番と同じパイプラインで数える
