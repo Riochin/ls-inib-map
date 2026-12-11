@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect, type FormEvent } from 'react'
+import { useState, type FormEvent } from 'react'
 import { HEADING_FONT_STYLE } from '@/lib/heading-font'
 import type { FeedbackCategory } from '@/lib/report'
 import { checkClientRateLimit, recordClientSubmission } from '@/lib/client-rate-limit'
@@ -27,15 +27,13 @@ export function FeedbackForm({ onClose }: FeedbackFormProps) {
   const [website, setWebsite] = useState('') // honeypot
   const [status, setStatus] = useState<'idle' | 'sending' | 'done' | 'error'>('idle')
   const [errorMsg, setErrorMsg] = useState('')
-  const [cooldownMin, setCooldownMin] = useState(0)
-
-  // localStorage はクライアント専用。ハイドレーション後に読むことで SSR(=0) との
-  // ミスマッチを防ぐ。lazy 初期化にすると初回レンダーが不一致になるため effect が正解。
-  useEffect(() => {
+  // この部品はボタンを押したあとにだけマウントされ、SSR されない
+  // （Onboarding の `feedbackOpen && …`、AboutFeedbackButton の `open && …`）。
+  // ハイドレーションのずれが起きないので、初期化の時点で localStorage を読める。
+  const [cooldownMin] = useState(() => {
     const { limited, minutesUntilFree } = checkClientRateLimit()
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- 上記理由によりハイドレーション後の同期が必要
-    if (limited) setCooldownMin(minutesUntilFree)
-  }, [])
+    return limited ? minutesUntilFree : 0
+  })
 
   const hasSns = reporter.trim() !== ''
   const isCoolingDown = cooldownMin > 0
