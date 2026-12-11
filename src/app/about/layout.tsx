@@ -17,7 +17,7 @@ export default function AboutLayout({ children }: { children: ReactNode }) {
         href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700&display=swap"
         rel="stylesheet"
       />
-      <div className="h-screen overflow-y-auto bg-white text-gray-900">
+      <div className="h-dvh overflow-y-auto bg-white text-gray-900">
         <div className="mx-auto max-w-3xl px-5 py-10 md:px-8 md:py-14">{children}</div>
       </div>
     </>

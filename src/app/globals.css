@@ -1,24 +1,30 @@
 @import "tailwindcss";
 
+/* <dialog> の UA スタイルのうち、文字色と最大寸法を打ち消す（ADR-0013）。
+   位置・幅・高さは各モーダルの Tailwind クラスで決める。preflight が margin を 0 にするので、
+   中央寄せは m-auto、下寄せシートは mt-auto を付ける。 */
+@layer base {
+  dialog {
+    color: inherit;
+    max-width: none;
+    max-height: none;
+  }
+}
+
+/* margin / padding は Tailwind の preflight が 0 にする */
 html,
 body {
-  margin: 0;
-  padding: 0;
   height: 100%;
-  width: 100%;
   overflow: hidden;
 }
 
 /* ネイティブのスクロールバーを隠す（独自スクロールバーを重ねる要素で使う）。
-   モバイル Safari は ::-webkit-scrollbar、Firefox は scrollbar-width で消す。 */
+   標準の scrollbar-width で消す。Safari は 18.2 未満だと未対応なので ::-webkit-scrollbar も残す。 */
 .no-native-scrollbar {
-  scrollbar-width: none; /* Firefox */
-  -ms-overflow-style: none; /* 旧 Edge/IE */
+  scrollbar-width: none;
 }
 .no-native-scrollbar::-webkit-scrollbar {
-  width: 0;
-  height: 0;
-  display: none; /* WebKit (Chrome/Safari/iOS) */
+  display: none;
 }
 
 /* 現在地ボタンがエラー時に横へ伸びてメッセージ窓化するときの展開アニメーション。

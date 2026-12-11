@@ -10,7 +10,7 @@ import { HEADING_FONT_STYLE, CATCH_FONT_STYLE } from '@/lib/heading-font'
 import { releases, latestRelease, type Release, type ReleaseHighlight } from '@/data/releases'
 import { FeedbackForm } from './FeedbackForm'
 import { trackEvent } from '@/lib/analytics'
-import { useModalA11y } from '@/hooks/use-modal-a11y'
+import { useModalDialog } from '@/hooks/use-modal-dialog'
 // 開発者情報・SNS・データ方針・免責などの「事実」は /about ページと共有する単一ソース。
 import {
   AUTHOR_NAME,
@@ -538,87 +538,77 @@ export function OnboardingModal({
   onOpenFeedback: () => void
 }) {
   const [page, setPage] = useState(initialPage)
-  const dialogRef = useModalA11y<HTMLDivElement>({ onClose })
+  const dialogRef = useModalDialog({ onClose })
 
   return (
-    // eslint-disable-next-line jsx-a11y/no-static-element-interactions, jsx-a11y/click-events-have-key-events -- 背景クリックは意図的なクリックアウト操作。Escape/フォーカストラップは useModalA11y が担う
-    <div
-      className="absolute inset-0 z-30 flex items-center justify-center bg-black/40 p-4"
-      onClick={onClose}
+    <dialog
+      ref={dialogRef}
+      aria-label="操作案内"
+      // 高さを全ページで統一（footer=「次へ」の位置が固定され、溢れる分は本文が独自スクロール）。
+      // 高さは1枚目（操作案内）がちょうど収まる値に合わせている。短い画面では 85dvh で頭打ち。
+      // flex は開いているときだけ（素の flex だと閉じた瞬間も表示が残る）。
+      className="m-auto h-[500px] max-h-[85dvh] w-[calc(100%-2rem)] max-w-sm flex-col rounded-2xl bg-white shadow-xl backdrop:bg-black/40 open:flex"
     >
-      {/* eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions, jsx-a11y/click-events-have-key-events -- クリックの背景への伝播を止めるためだけの onClick */}
-      <div
-        ref={dialogRef}
-        role="dialog"
-        aria-modal="true"
-        aria-label="操作案内"
-        tabIndex={-1}
-        // 高さを全ページで統一（footer=「次へ」の位置が固定され、溢れる分は本文が独自スクロール）。
-        // 高さは1枚目（操作案内）がちょうど収まる値に合わせている。短い画面では 85vh で頭打ち。
-        className="bg-white rounded-2xl shadow-xl max-w-sm w-full relative h-[500px] max-h-[85vh] flex flex-col"
-        onClick={(e) => e.stopPropagation()}
+      <button
+        onClick={onClose}
+        className="absolute top-3 right-3 z-10 w-7 h-7 flex items-center justify-center text-gray-400 hover:text-gray-600 text-lg leading-none"
+        aria-label="閉じる"
       >
-        <button
-          onClick={onClose}
-          className="absolute top-3 right-3 z-10 w-7 h-7 flex items-center justify-center text-gray-400 hover:text-gray-600 text-lg leading-none"
-          aria-label="閉じる"
-        >
-          ✕
-        </button>
+        ✕
+      </button>
 
-        {/* 本文（ここだけスクロール・独自スクロールバー付き） */}
-        <ScrollArea>
-          {(() => {
-            if (page === ABOUT_PAGE_INDEX) return <AboutPage onOpenFeedback={onOpenFeedback} />
-            const Page = PAGES[page]
-            return <Page />
-          })()}
-        </ScrollArea>
+      {/* 本文（ここだけスクロール・独自スクロールバー付き） */}
+      <ScrollArea>
+        {(() => {
+          if (page === ABOUT_PAGE_INDEX) return <AboutPage onOpenFeedback={onOpenFeedback} />
+          const Page = PAGES[page]
+          return <Page />
+        })()}
+      </ScrollArea>
 
-        {/* 固定フッター：ナビゲーション＋ページインジケータ（常に表示） */}
-        <div className="shrink-0 px-5 pt-3 pb-4">
-          {/* フッターナビゲーション（複数ページのウィザード） */}
-          <div className="flex items-center justify-between gap-3">
-            <button
-              onClick={() => setPage((p) => Math.max(0, p - 1))}
-              className={`text-xs text-gray-500 hover:text-gray-800 transition-colors ${page === 0 ? 'invisible' : ''}`}
-            >
-              ← 戻る
-            </button>
-            {page < PAGE_COUNT - 1 ? (
-              <button
-                onClick={() => setPage((p) => Math.min(PAGE_COUNT - 1, p + 1))}
-                className="px-5 py-2.5 bg-gray-900 text-white text-sm font-semibold rounded-full hover:bg-gray-700 transition-colors"
-              >
-                次へ
-              </button>
-            ) : (
-              <button
-                onClick={onClose}
-                className="px-5 py-2.5 bg-gray-900 text-white text-sm font-semibold rounded-full hover:bg-gray-700 transition-colors"
-              >
-                閉じる
-              </button>
-            )}
-          </div>
-
-          {/* ページインジケータ（最下部） */}
-          <div
-            className="flex justify-center gap-1.5 mt-3"
-            role="status"
-            aria-label={`${PAGE_COUNT}ページ中${page + 1}ページ目`}
+      {/* 固定フッター：ナビゲーション＋ページインジケータ（常に表示） */}
+      <div className="shrink-0 px-5 pt-3 pb-4">
+        {/* フッターナビゲーション（複数ページのウィザード） */}
+        <div className="flex items-center justify-between gap-3">
+          <button
+            onClick={() => setPage((p) => Math.max(0, p - 1))}
+            className={`text-xs text-gray-500 hover:text-gray-800 transition-colors ${page === 0 ? 'invisible' : ''}`}
           >
-            {Array.from({ length: PAGE_COUNT }, (_, i) => (
-              <span
-                key={i}
-                aria-hidden="true"
-                className={`w-1.5 h-1.5 rounded-full transition-colors ${i === page ? 'bg-gray-800' : 'bg-gray-300'}`}
-              />
-            ))}
-          </div>
+            ← 戻る
+          </button>
+          {page < PAGE_COUNT - 1 ? (
+            <button
+              onClick={() => setPage((p) => Math.min(PAGE_COUNT - 1, p + 1))}
+              className="px-5 py-2.5 bg-gray-900 text-white text-sm font-semibold rounded-full hover:bg-gray-700 transition-colors"
+            >
+              次へ
+            </button>
+          ) : (
+            <button
+              onClick={onClose}
+              className="px-5 py-2.5 bg-gray-900 text-white text-sm font-semibold rounded-full hover:bg-gray-700 transition-colors"
+            >
+              閉じる
+            </button>
+          )}
+        </div>
+
+        {/* ページインジケータ（最下部） */}
+        <div
+          className="flex justify-center gap-1.5 mt-3"
+          role="status"
+          aria-label={`${PAGE_COUNT}ページ中${page + 1}ページ目`}
+        >
+          {Array.from({ length: PAGE_COUNT }, (_, i) => (
+            <span
+              key={i}
+              aria-hidden="true"
+              className={`w-1.5 h-1.5 rounded-full transition-colors ${i === page ? 'bg-gray-800' : 'bg-gray-300'}`}
+            />
+          ))}
         </div>
       </div>
-    </div>
+    </dialog>
   )
 }
 

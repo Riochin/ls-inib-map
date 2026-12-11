@@ -110,7 +110,7 @@ export function PairScheduleContent({ view }: { view: PairScheduleView }) {
       <p className="text-[10px] text-gray-400 leading-snug mb-1.5">
         記載日＝ペア戦／土日はソロ・ペア戦／ほかはソロ戦
       </p>
-      <ul className="flex flex-col gap-0.5 max-h-[50vh] overflow-y-auto">
+      <ul className="flex flex-col gap-0.5 max-h-[50dvh] overflow-y-auto">
         {view.days.map((day) => (
           <DayRow key={day.iso} day={day} />
         ))}

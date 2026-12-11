@@ -47,7 +47,7 @@ function neutralizeMentions(s: string): string {
  * 潰すことで、ユーザー入力（特に複数行のメモ）によるテーブル崩れ・余計なMarkdown混入を防ぐ。
  */
 function escapeTableCell(s: string): string {
-  return s.replace(/\|/g, '\\|').replace(/\r\n|[\r\n]/g, ' ')
+  return s.replaceAll('|', '\\|').replace(/\r\n|[\r\n]/g, ' ')
 }
 
 // ─── 文字数上限定数 ───────────────────────────────────────────────

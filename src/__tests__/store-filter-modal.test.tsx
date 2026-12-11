@@ -37,8 +37,7 @@ function inputByName(html: string, name: string): string {
 describe('AddressFilterModal — アクセシビリティ', () => {
   it('シートが dialog として意味付けされ、見出しに紐づく', () => {
     const html = render(EMPTY_STORE_FILTER)
-    const dialog = html.match(/<div[^>]*role="dialog"[^>]*>/)
-    expect(dialog?.[0]).toContain('aria-modal="true"')
+    const dialog = html.match(/<dialog[^>]*>/)
     expect(dialog?.[0]).toContain('aria-labelledby="filter-modal-title"')
     expect(html).toContain('id="filter-modal-title"')
   })

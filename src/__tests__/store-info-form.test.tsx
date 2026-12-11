@@ -17,8 +17,7 @@ const store: Store = {
 describe('StoreInfoForm — アクセシビリティ', () => {
   it('dialog として意味付けされ、見出しに紐づく', () => {
     const html = renderToStaticMarkup(<StoreInfoForm store={store} onClose={noop} />)
-    const dialog = html.match(/<div[^>]*role="dialog"[^>]*>/)
-    expect(dialog?.[0]).toContain('aria-modal="true"')
+    const dialog = html.match(/<dialog[^>]*>/)
     expect(dialog?.[0]).toContain('aria-labelledby="store-info-form-title"')
     expect(html).toContain('id="store-info-form-title"')
   })
