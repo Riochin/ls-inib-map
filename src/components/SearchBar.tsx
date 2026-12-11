@@ -1,6 +1,6 @@
 'use client'
 
-import { useRef, useEffect, useCallback } from 'react'
+import { useCallback } from 'react'
 import type { Store } from '@/types/store'
 import { VisuallyHiddenStatus } from './VisuallyHiddenStatus'
 
@@ -13,12 +13,6 @@ interface SearchBarProps {
 }
 
 export function SearchBar({ query, onChange, onSelect, results, onClose }: SearchBarProps) {
-  const inputRef = useRef<HTMLInputElement>(null)
-
-  useEffect(() => {
-    inputRef.current?.focus()
-  }, [])
-
   const handleSelect = useCallback((store: Store) => {
     onSelect(store)
   }, [onSelect])
@@ -35,7 +29,8 @@ export function SearchBar({ query, onChange, onSelect, results, onClose }: Searc
           <line x1="21" y1="21" x2="16.65" y2="16.65" />
         </svg>
         <input
-          ref={inputRef}
+          // eslint-disable-next-line jsx-a11y/no-autofocus -- 検索ボタンを押して開いた入力欄なので、フォーカスを移すのが期待どおり
+          autoFocus
           type="text"
           value={query}
           onChange={(e) => onChange(e.target.value)}
