@@ -1,0 +1,60 @@
+name: PR labeler
+
+# PR に2種類のラベルを自動で付ける。
+#   場所: 触ったフォルダごとのラベル（画面・データ・CI など）。定義は .github/labeler.yml
+#   大きさ: 変更行数（追加＋削除）で size/XS〜size/XL のどれか1つ
+#     XS < 10 ≦ S < 50 ≦ M < 200 ≦ L < 500 ≦ XL
+#     自動生成ファイル（pnpm-lock.yaml・src/data/*.json・scripts/cache/**）は数えない。
+#     データ自動更新の PR が毎回 XL にならないようにするため
+# push のたびに付け直す。変更が外れた場所ラベルと、前の大きさラベルは外れる。
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: pr-labeler-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  label:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 場所のラベル
+        uses: actions/labeler@v7
+        with:
+          sync-labels: true
+
+      - name: 大きさのラベル
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+        # gh pr edit はこのリポジトリだと Projects(classic) 廃止エラーで黙って失敗するので REST を直接たたく
+        run: |
+          lines=$(gh api "repos/$REPO/pulls/$PR/files" --paginate \
+            --jq '.[] | select(.filename | test("^(pnpm-lock\\.yaml|src/data/[^/]+\\.json|scripts/cache/.*)$") | not) | .additions + .deletions' \
+            | awk '{ s += $1 } END { print s + 0 }')
+
+          if   [ "$lines" -lt 10 ];  then size=XS
+          elif [ "$lines" -lt 50 ];  then size=S
+          elif [ "$lines" -lt 200 ]; then size=M
+          elif [ "$lines" -lt 500 ]; then size=L
+          else                            size=XL
+          fi
+          want="size/$size"
+          echo "変更行数（自動生成ファイルを除く）: $lines → $want"
+
+          # 前回の大きさラベルが違えば外す
+          gh api "repos/$REPO/issues/$PR/labels" --jq '.[].name | select(startswith("size/"))' |
+            while read -r old; do
+              if [ "$old" != "$want" ]; then
+                gh api -X DELETE "repos/$REPO/issues/$PR/labels/$(jq -rn --arg n "$old" '$n|@uri')" > /dev/null
+              fi
+            done
+
+          gh api "repos/$REPO/issues/$PR/labels" -f "labels[]=$want" > /dev/null

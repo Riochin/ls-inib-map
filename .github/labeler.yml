@@ -1,0 +1,79 @@
+# PR に「どこを触ったか」のラベルを付ける（.github/workflows/pr-labeler.yml から actions/labeler が読む）。
+# - 1つの PR に複数付いてよい。変更が外れたラベルは次の push で外れる（sync-labels）
+# - 大きさのラベル（size/*）はこのファイルではなく、ワークフローの別ステップで付ける
+# - テストは src/__tests__ と scripts/__tests__ に集まっているので、ほかのラベルからは外してある
+# - glob は minimatch。scripts/!(__tests__)/** は __tests__ 以外のサブフォルダを指す
+
+画面:
+  - changed-files:
+      - any-glob-to-any-file:
+          - src/components/**
+          - src/hooks/**
+          - src/app/!(api)/**
+          - src/app/*
+          - public/**
+
+サーバー:
+  - changed-files:
+      - any-glob-to-any-file:
+          - src/app/api/**
+
+ロジック:
+  - changed-files:
+      - any-glob-to-any-file:
+          - src/lib/**
+          - src/types/**
+
+データ:
+  - changed-files:
+      - any-glob-to-any-file:
+          - src/data/**
+
+スクリプト:
+  - changed-files:
+      - any-glob-to-any-file:
+          - scripts/*
+          - scripts/!(__tests__)/**
+
+テスト:
+  - changed-files:
+      - any-glob-to-any-file:
+          - src/__tests__/**
+          - scripts/__tests__/**
+          - vitest.config.ts
+
+ドキュメント:
+  - changed-files:
+      - any-glob-to-any-file:
+          - docs/*
+          - docs/!(adr)/**
+          - .kiro/**
+          - README.md
+          - CLAUDE.md
+
+ADR:
+  - changed-files:
+      - any-glob-to-any-file:
+          - docs/adr/**
+
+CI:
+  - changed-files:
+      - any-glob-to-any-file:
+          - .github/**
+
+告知素材:
+  - changed-files:
+      - any-glob-to-any-file:
+          - updates/**
+
+Claude設定:
+  - changed-files:
+      - any-glob-to-any-file:
+          - .claude/**
+
+# Dependabot が付けるラベルと同じ名前にそろえ、手で依存を上げた PR にも付ける
+dependencies:
+  - changed-files:
+      - any-glob-to-any-file:
+          - package.json
+          - pnpm-lock.yaml

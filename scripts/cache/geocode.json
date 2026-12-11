@@ -341,6 +341,11 @@
     "precision": "ROOFTOP",
     "partialMatch": true
   },
+  "北海道札幌市厚別区厚別東五条1-1-10": {
+    "lat": 43.0456457,
+    "lng": 141.4749206,
+    "precision": "ROOFTOP"
+  },
   "北海道札幌市手稲区前田一条11": {
     "lat": 43.1202766,
     "lng": 141.2451153,
@@ -578,6 +583,12 @@
   "大阪府大阪市北区梅田1-11-4": {
     "lat": 34.6998449,
     "lng": 135.4989282,
+    "precision": "ROOFTOP",
+    "partialMatch": true
+  },
+  "大阪府大阪市北区梅田3-1-1": {
+    "lat": 34.7003982,
+    "lng": 135.4936857,
     "precision": "ROOFTOP",
     "partialMatch": true
   },
