@@ -16,7 +16,7 @@ import { AboutContent } from '@/components/about/AboutContent'
 const areas = getAreaPrefectures()
 const totalStores = areas.reduce((sum, a) => sum + a.total, 0)
 /** 店舗数の多い順の上位（人気エリアの内部リンク用）。 */
-const popularAreas = [...areas].sort((a, b) => b.total - a.total).slice(0, 8)
+const popularAreas = areas.toSorted((a, b) => b.total - a.total).slice(0, 8)
 
 export const metadata: Metadata = {
   title: aboutTitle(),

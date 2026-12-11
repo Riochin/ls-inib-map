@@ -60,7 +60,7 @@ function isEligible(store: Store): boolean {
 
 /** 店名を日本語ロケールで昇順ソートした新配列を返す。 */
 function sortByName(list: Store[]): Store[] {
-  return [...list].sort((a, b) => a.name.localeCompare(b.name, 'ja'))
+  return list.toSorted((a, b) => a.name.localeCompare(b.name, 'ja'))
 }
 
 /**

@@ -1,4 +1,5 @@
 import { notFound } from 'next/navigation'
+import { readOverrides } from '@/lib/overrides-file'
 import { OverridesAdmin } from './OverridesAdmin'
 
 /**
@@ -8,7 +9,7 @@ import { OverridesAdmin } from './OverridesAdmin'
 
 export const dynamic = 'force-dynamic'
 
-export default function AdminOverridesPage() {
+export default async function AdminOverridesPage() {
   if (process.env.NODE_ENV === 'production') notFound()
-  return <OverridesAdmin />
+  return <OverridesAdmin initialFile={await readOverrides()} />
 }

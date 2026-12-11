@@ -35,3 +35,14 @@ describe('SearchBar — アクセシビリティ（結果件数のライブリ�
     expect(html).toContain('該当する店舗がありません')
   })
 })
+
+describe('SearchBar — 表示時のフォーカス', () => {
+  // jsdom を入れていないので、実際のフォーカス移動ではなく、React が表示直後に
+  // フォーカスを移す目印（autofocus 属性）が入力欄に付いていることを確かめる。
+  it('入力欄に autofocus が付いている', () => {
+    const html = render('', [])
+    const input = html.match(/<input[^>]*>/)
+    expect(input?.[0]).toContain('placeholder="店舗名・住所で検索"')
+    expect(input?.[0]).toContain('autofocus=""')
+  })
+})

@@ -20,7 +20,7 @@ export function normalizeTextBasics(input: string): string {
       String.fromCharCode(ch.charCodeAt(0) - 0xfee0),
     )
     // 全角空白 → 半角空白
-    .replace(/　/g, ' ')
+    .replaceAll('　', ' ')
     // 連続空白を1つへ
     .replace(/ {2,}/g, ' ')
     // 前後の空白除去

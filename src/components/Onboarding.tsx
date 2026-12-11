@@ -10,7 +10,7 @@ import { HEADING_FONT_STYLE, CATCH_FONT_STYLE } from '@/lib/heading-font'
 import { releases, latestRelease, type Release, type ReleaseHighlight } from '@/data/releases'
 import { FeedbackForm } from './FeedbackForm'
 import { trackEvent } from '@/lib/analytics'
-import { useModalA11y } from '@/hooks/use-modal-a11y'
+import { useModalDialog } from '@/hooks/use-modal-dialog'
 // 開発者情報・SNS・データ方針・免責などの「事実」は /about ページと共有する単一ソース。
 import {
   AUTHOR_NAME,
@@ -249,7 +249,8 @@ function AboutPage({ onOpenFeedback }: { onOpenFeedback?: () => void }) {
       <h2 className="text-lg text-gray-800 mb-1" style={HEADING_FONT_STYLE}>このサイトについて</h2>
       <p className="text-xs text-gray-500 mb-1 leading-snug">{APP_INTRO}</p>
       <p className="mb-3">
-        <a href="/about" className="text-xs font-semibold text-purple-700 hover:underline">
+        {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- /about は静的生成の別ページ。モーダルからは素の<a>で通常の遷移にする */}
+        <a href="/about"className="text-xs font-semibold text-purple-700 hover:underline">
           このサイトについて詳しく見る →
         </a>
       </p>
@@ -434,8 +435,7 @@ const TRACK_INSET_TOP = 64
 const TRACK_INSET_BOTTOM = 16
 
 function ScrollArea({ children }: { children: ReactNode }) {
-  const scrollRef = useRef<HTMLDivElement>(null)
-  const contentRef = useRef<HTMLDivElement>(null)
+  const scrollRef = useRef<HTMLDivElement | null>(null)
   const [thumb, setThumb] = useState({ height: 0, top: 0, visible: false })
   // ドラッグ開始時のポインタ位置と scrollTop を保持（ドラッグ中の追従に使う）
   const drag = useRef<{ startY: number; startScroll: number } | null>(null)
@@ -455,58 +455,56 @@ function ScrollArea({ children }: { children: ReactNode }) {
     setThumb({ height, top, visible: true })
   }, [])
 
-  // スクロール／リサイズ／中身の高さ変化（開閉）に追従
-  useEffect(() => {
-    const el = scrollRef.current
-    if (!el) return
-    update()
-    el.addEventListener('scroll', update, { passive: true })
-    // el = ビューポート高さの変化（端末リサイズ）、content = 中身の高さ変化（開閉・ページ切替）に追従
-    const ro = new ResizeObserver(update)
-    ro.observe(el)
-    if (contentRef.current) ro.observe(contentRef.current)
-    return () => {
-      el.removeEventListener('scroll', update)
-      ro.disconnect()
-    }
-  }, [update])
+  // リサイズ／中身の高さ変化（開閉）に追従。スクロールへの追従は onScroll で受ける。
+  // React 19 の「cleanup を返す ref コールバック」で、要素が付いたときに監視を始め、外れたときに止める。
+  // update は安定しているので、この ref コールバックも再描画のたびには呼び直されない。
+  const attachScroll = useCallback(
+    (el: HTMLDivElement) => {
+      scrollRef.current = el
+      update()
+      // el = ビューポート高さの変化（端末リサイズ）、中身 = 中身の高さ変化（開閉・ページ切替）に追従
+      const ro = new ResizeObserver(update)
+      ro.observe(el)
+      if (el.firstElementChild) ro.observe(el.firstElementChild)
+      return () => {
+        ro.disconnect()
+        scrollRef.current = null
+      }
+    },
+    [update],
+  )
 
-  // つまみのドラッグでスクロール（ポインタ移動を scrollTop に換算）
-  useEffect(() => {
-    function onMove(e: globalThis.PointerEvent) {
-      const el = scrollRef.current
-      const d = drag.current
-      if (!el || !d) return
-      const { scrollHeight, clientHeight } = el
-      const track = clientHeight - TRACK_INSET_TOP - TRACK_INSET_BOTTOM
-      const height = Math.max(MIN_THUMB, (clientHeight / scrollHeight) * track)
-      const maxTop = track - height
-      if (maxTop <= 0) return
-      const perPx = (scrollHeight - clientHeight) / maxTop
-      el.scrollTop = d.startScroll + (e.clientY - d.startY) * perPx
-    }
-    function onUp() {
-      drag.current = null
-    }
-    window.addEventListener('pointermove', onMove)
-    window.addEventListener('pointerup', onUp)
-    return () => {
-      window.removeEventListener('pointermove', onMove)
-      window.removeEventListener('pointerup', onUp)
-    }
-  }, [])
-
-  const onThumbDown = (e: ReactPointerEvent) => {
+  // つまみのドラッグでスクロール（ポインタ移動を scrollTop に換算）。
+  // つまみにポインタをキャプチャさせるので、つまみの外へ動かしてもつまみの onPointerMove に届く。
+  const onThumbDown = (e: ReactPointerEvent<HTMLDivElement>) => {
     const el = scrollRef.current
     if (!el) return
     drag.current = { startY: e.clientY, startScroll: el.scrollTop }
+    e.currentTarget.setPointerCapture(e.pointerId)
     e.preventDefault()
+  }
+
+  const onThumbMove = (e: ReactPointerEvent<HTMLDivElement>) => {
+    const el = scrollRef.current
+    const d = drag.current
+    if (!el || !d) return
+    const { scrollHeight, clientHeight } = el
+    const track = clientHeight - TRACK_INSET_TOP - TRACK_INSET_BOTTOM
+    const height = Math.max(MIN_THUMB, (clientHeight / scrollHeight) * track)
+    const maxTop = track - height
+    if (maxTop <= 0) return
+    const perPx = (scrollHeight - clientHeight) / maxTop
+    el.scrollTop = d.startScroll + (e.clientY - d.startY) * perPx
+  }
+
+  const onThumbUp = () => {
+    drag.current = null
   }
 
   return (
     <div className="relative flex-1 min-h-0">
-      <div ref={scrollRef} className="no-native-scrollbar h-full overflow-y-auto px-5 pt-5 pb-2">
-        <div ref={contentRef}>{children}</div>
+      <div ref={attachScroll} onScroll={update} className="no-native-scrollbar h-full overflow-y-auto px-5 pt-5 pb-2">
+        <div>{children}</div>
       </div>
       {/* 独自スクロールバー（中身が溢れる時だけ表示）。サイトのテーマ色（紫）に合わせる。
           トラック高さ＝clientHeight に合わせる */}
@@ -517,6 +515,9 @@ function ScrollArea({ children }: { children: ReactNode }) {
         >
           <div
             onPointerDown={onThumbDown}
+            onPointerMove={onThumbMove}
+            onPointerUp={onThumbUp}
+            onPointerCancel={onThumbUp}
             className="pointer-events-auto absolute right-0 w-1 rounded-full bg-purple-400/80 hover:bg-purple-500 active:bg-purple-600 transition-colors cursor-grab active:cursor-grabbing touch-none"
             style={{ height: thumb.height, top: thumb.top }}
             aria-hidden="true"
@@ -537,87 +538,77 @@ export function OnboardingModal({
   onOpenFeedback: () => void
 }) {
   const [page, setPage] = useState(initialPage)
-  const dialogRef = useModalA11y<HTMLDivElement>({ onClose })
+  const dialogRef = useModalDialog({ onClose })
 
   return (
-    // eslint-disable-next-line jsx-a11y/no-static-element-interactions, jsx-a11y/click-events-have-key-events -- 背景クリックは意図的なクリックアウト操作。Escape/フォーカストラップは useModalA11y が担う
-    <div
-      className="absolute inset-0 z-30 flex items-center justify-center bg-black/40 p-4"
-      onClick={onClose}
+    <dialog
+      ref={dialogRef}
+      aria-label="操作案内"
+      // 高さを全ページで統一（footer=「次へ」の位置が固定され、溢れる分は本文が独自スクロール）。
+      // 高さは1枚目（操作案内）がちょうど収まる値に合わせている。短い画面では 85dvh で頭打ち。
+      // flex は開いているときだけ（素の flex だと閉じた瞬間も表示が残る）。
+      className="m-auto h-[500px] max-h-[85dvh] w-[calc(100%-2rem)] max-w-sm flex-col rounded-2xl bg-white shadow-xl backdrop:bg-black/40 open:flex"
     >
-      {/* eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions, jsx-a11y/click-events-have-key-events -- クリックの背景への伝播を止めるためだけの onClick */}
-      <div
-        ref={dialogRef}
-        role="dialog"
-        aria-modal="true"
-        aria-label="操作案内"
-        tabIndex={-1}
-        // 高さを全ページで統一（footer=「次へ」の位置が固定され、溢れる分は本文が独自スクロール）。
-        // 高さは1枚目（操作案内）がちょうど収まる値に合わせている。短い画面では 85vh で頭打ち。
-        className="bg-white rounded-2xl shadow-xl max-w-sm w-full relative h-[500px] max-h-[85vh] flex flex-col"
-        onClick={(e) => e.stopPropagation()}
+      <button
+        onClick={onClose}
+        className="absolute top-3 right-3 z-10 w-7 h-7 flex items-center justify-center text-gray-400 hover:text-gray-600 text-lg leading-none"
+        aria-label="閉じる"
       >
-        <button
-          onClick={onClose}
-          className="absolute top-3 right-3 z-10 w-7 h-7 flex items-center justify-center text-gray-400 hover:text-gray-600 text-lg leading-none"
-          aria-label="閉じる"
-        >
-          ✕
-        </button>
+        ✕
+      </button>
 
-        {/* 本文（ここだけスクロール・独自スクロールバー付き） */}
-        <ScrollArea>
-          {(() => {
-            if (page === ABOUT_PAGE_INDEX) return <AboutPage onOpenFeedback={onOpenFeedback} />
-            const Page = PAGES[page]
-            return <Page />
-          })()}
-        </ScrollArea>
+      {/* 本文（ここだけスクロール・独自スクロールバー付き） */}
+      <ScrollArea>
+        {(() => {
+          if (page === ABOUT_PAGE_INDEX) return <AboutPage onOpenFeedback={onOpenFeedback} />
+          const Page = PAGES[page]
+          return <Page />
+        })()}
+      </ScrollArea>
 
-        {/* 固定フッター：ナビゲーション＋ページインジケータ（常に表示） */}
-        <div className="shrink-0 px-5 pt-3 pb-4">
-          {/* フッターナビゲーション（複数ページのウィザード） */}
-          <div className="flex items-center justify-between gap-3">
-            <button
-              onClick={() => setPage((p) => Math.max(0, p - 1))}
-              className={`text-xs text-gray-500 hover:text-gray-800 transition-colors ${page === 0 ? 'invisible' : ''}`}
-            >
-              ← 戻る
-            </button>
-            {page < PAGE_COUNT - 1 ? (
-              <button
-                onClick={() => setPage((p) => Math.min(PAGE_COUNT - 1, p + 1))}
-                className="px-5 py-2.5 bg-gray-900 text-white text-sm font-semibold rounded-full hover:bg-gray-700 transition-colors"
-              >
-                次へ
-              </button>
-            ) : (
-              <button
-                onClick={onClose}
-                className="px-5 py-2.5 bg-gray-900 text-white text-sm font-semibold rounded-full hover:bg-gray-700 transition-colors"
-              >
-                閉じる
-              </button>
-            )}
-          </div>
-
-          {/* ページインジケータ（最下部） */}
-          <div
-            className="flex justify-center gap-1.5 mt-3"
-            role="status"
-            aria-label={`${PAGE_COUNT}ページ中${page + 1}ページ目`}
+      {/* 固定フッター：ナビゲーション＋ページインジケータ（常に表示） */}
+      <div className="shrink-0 px-5 pt-3 pb-4">
+        {/* フッターナビゲーション（複数ページのウィザード） */}
+        <div className="flex items-center justify-between gap-3">
+          <button
+            onClick={() => setPage((p) => Math.max(0, p - 1))}
+            className={`text-xs text-gray-500 hover:text-gray-800 transition-colors ${page === 0 ? 'invisible' : ''}`}
           >
-            {Array.from({ length: PAGE_COUNT }, (_, i) => (
-              <span
-                key={i}
-                aria-hidden="true"
-                className={`w-1.5 h-1.5 rounded-full transition-colors ${i === page ? 'bg-gray-800' : 'bg-gray-300'}`}
-              />
-            ))}
-          </div>
+            ← 戻る
+          </button>
+          {page < PAGE_COUNT - 1 ? (
+            <button
+              onClick={() => setPage((p) => Math.min(PAGE_COUNT - 1, p + 1))}
+              className="px-5 py-2.5 bg-gray-900 text-white text-sm font-semibold rounded-full hover:bg-gray-700 transition-colors"
+            >
+              次へ
+            </button>
+          ) : (
+            <button
+              onClick={onClose}
+              className="px-5 py-2.5 bg-gray-900 text-white text-sm font-semibold rounded-full hover:bg-gray-700 transition-colors"
+            >
+              閉じる
+            </button>
+          )}
+        </div>
+
+        {/* ページインジケータ（最下部） */}
+        <div
+          className="flex justify-center gap-1.5 mt-3"
+          role="status"
+          aria-label={`${PAGE_COUNT}ページ中${page + 1}ページ目`}
+        >
+          {Array.from({ length: PAGE_COUNT }, (_, i) => (
+            <span
+              key={i}
+              aria-hidden="true"
+              className={`w-1.5 h-1.5 rounded-full transition-colors ${i === page ? 'bg-gray-800' : 'bg-gray-300'}`}
+            />
+          ))}
         </div>
       </div>
-    </div>
+    </dialog>
   )
 }
 

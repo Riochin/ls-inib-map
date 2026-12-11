@@ -7,8 +7,7 @@ const noop = () => {}
 describe('OnboardingModal — アクセシビリティ', () => {
   it('dialog として意味付けされ、固定のラベルを持つ', () => {
     const html = renderToStaticMarkup(<OnboardingModal onClose={noop} onOpenFeedback={noop} />)
-    const dialog = html.match(/<div[^>]*role="dialog"[^>]*>/)
-    expect(dialog?.[0]).toContain('aria-modal="true"')
+    const dialog = html.match(/<dialog[^>]*>/)
     expect(dialog?.[0]).toContain('aria-label="操作案内"')
   })
 

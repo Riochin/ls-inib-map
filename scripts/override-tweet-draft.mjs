@@ -120,7 +120,7 @@ export function countLine(name, entry) {
 }
 
 /**
- * ```で囲んだ親ポストブロックを組む（行が空なら空文字）。
+ * コードブロックで囲んだ親ポストブロックを組む（行が空なら空文字）。
  * @param {string} header
  * @param {string} lead
  * @param {string[]} lines

@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useMemo } from 'react'
-import { useModalA11y } from '@/hooks/use-modal-a11y'
+import { useModalDialog } from '@/hooks/use-modal-dialog'
 import type { AddressFilter, AddressIndex, FacilityFilter, StoreFilter, CompletenessLevel, FilterOption } from '@/types/store'
 import { EMPTY_STORE_FILTER } from '@/types/store'
 import { REGIONS, prefecturesOfRegion } from '@/lib/region'
@@ -71,7 +71,7 @@ export function AddressFilterModal({
   onClose,
   previewCount,
 }: AddressFilterModalProps) {
-  const dialogRef = useModalA11y<HTMLDivElement>({ onClose })
+  const dialogRef = useModalDialog({ onClose })
   // モーダルは開くたびに新規マウントされるため、初期値で filter を取り込めば十分
   const [draft, setDraft] = useState<StoreFilter>(filter)
   const [gameDraft, setGameDraft] = useState<FilterOption>(gameFilter)
@@ -217,261 +217,252 @@ export function AddressFilterModal({
   }
 
   return (
-    <>
-      <div
-        className="fixed inset-0 bg-black/40 z-40"
-        onClick={onClose}
-        aria-hidden="true"
-      />
-      <div
-        ref={dialogRef}
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="filter-modal-title"
-        tabIndex={-1}
-        className="fixed bottom-0 left-0 right-0 z-50 bg-white rounded-t-2xl shadow-2xl max-h-[85dvh] flex flex-col"
-      >
-        <div className="flex items-center justify-between px-5 py-4 border-b border-gray-100">
-          <h2 id="filter-modal-title" className="text-base text-gray-800" style={HEADING_FONT_STYLE}>絞り込み</h2>
-          <button
-            onClick={onClose}
-            className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-100 text-gray-500"
-            aria-label="閉じる"
-          >
-            <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2">
-              <path d="M18 6L6 18M6 6l12 12" />
-            </svg>
-          </button>
+    <dialog
+      ref={dialogRef}
+      aria-labelledby="filter-modal-title"
+      // flex は開いているときだけ（素の flex だと閉じた瞬間も表示が残る）
+      className="mt-auto w-full max-h-[85dvh] flex-col rounded-t-2xl bg-white shadow-2xl backdrop:bg-black/40 open:flex"
+    >
+      <div className="flex items-center justify-between px-5 py-4 border-b border-gray-100">
+        <h2 id="filter-modal-title" className="text-base text-gray-800" style={HEADING_FONT_STYLE}>絞り込み</h2>
+        <button
+          onClick={onClose}
+          className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-100 text-gray-500"
+          aria-label="閉じる"
+        >
+          <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      {/* 適用中バー（条件チップ＋個別解除） */}
+      {chips.length > 0 && (
+        <div
+          role="group"
+          aria-label="適用中の絞り込み条件"
+          className="flex flex-wrap gap-1.5 px-5 py-2.5 border-b border-gray-100 bg-gray-50"
+        >
+          {chips.map((chip) => (
+            <button
+              key={chip.key}
+              type="button"
+              onClick={() => setDraft((d) => removeFilterChip(d, chip.key))}
+              className="inline-flex items-center gap-1 pl-2.5 pr-1.5 py-1 rounded-full bg-purple-100 text-purple-800 text-xs font-medium hover:bg-purple-200 transition-colors"
+              aria-label={`${chip.label} を外す`}
+            >
+              {chip.label}
+              <svg viewBox="0 0 24 24" className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2.5">
+                <path d="M18 6L6 18M6 6l12 12" />
+              </svg>
+            </button>
+          ))}
+        </div>
+      )}
+
+      <div className="overflow-y-auto flex-1 divide-y divide-gray-100">
+        {/* ゲームタイトル（上部タブと同期） */}
+        <div className="px-4 py-3">
+          <p className={subLabelClass}>ゲームタイトル</p>
+          <div className="grid grid-cols-3 gap-1.5 p-1 bg-gray-100 rounded-xl">
+            {GAME_OPTIONS.map(({ value, label }) => {
+              const active = gameDraft === value
+              return (
+                <button
+                  key={value}
+                  type="button"
+                  name={`game-${value}`}
+                  aria-pressed={active}
+                  onClick={() => setGameDraft(value)}
+                  className={`py-2 rounded-lg text-sm font-medium transition-colors ${
+                    active ? 'bg-purple-700 text-white' : 'text-gray-600 hover:bg-gray-200'
+                  }`}
+                >
+                  {label}
+                </button>
+              )
+            })}
+          </div>
         </div>
 
-        {/* 適用中バー（条件チップ＋個別解除） */}
-        {chips.length > 0 && (
-          <div
-            role="group"
-            aria-label="適用中の絞り込み条件"
-            className="flex flex-wrap gap-1.5 px-5 py-2.5 border-b border-gray-100 bg-gray-50"
-          >
-            {chips.map((chip) => (
-              <button
-                key={chip.key}
-                type="button"
-                onClick={() => setDraft((d) => removeFilterChip(d, chip.key))}
-                className="inline-flex items-center gap-1 pl-2.5 pr-1.5 py-1 rounded-full bg-purple-100 text-purple-800 text-xs font-medium hover:bg-purple-200 transition-colors"
-                aria-label={`${chip.label} を外す`}
-              >
-                {chip.label}
-                <svg viewBox="0 0 24 24" className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2.5">
-                  <path d="M18 6L6 18M6 6l12 12" />
-                </svg>
-              </button>
-            ))}
-          </div>
-        )}
-
-        <div className="overflow-y-auto flex-1 divide-y divide-gray-100">
-          {/* ゲームタイトル（上部タブと同期） */}
-          <div className="px-4 py-3">
-            <p className={subLabelClass}>ゲームタイトル</p>
-            <div className="grid grid-cols-3 gap-1.5 p-1 bg-gray-100 rounded-xl">
-              {GAME_OPTIONS.map(({ value, label }) => {
-                const active = gameDraft === value
-                return (
-                  <button
-                    key={value}
-                    type="button"
-                    name={`game-${value}`}
-                    aria-pressed={active}
-                    onClick={() => setGameDraft(value)}
-                    className={`py-2 rounded-lg text-sm font-medium transition-colors ${
-                      active ? 'bg-purple-700 text-white' : 'text-gray-600 hover:bg-gray-200'
-                    }`}
-                  >
-                    {label}
-                  </button>
-                )
-              })}
-            </div>
-          </div>
-
-          {/* エリア */}
-          <section>
-            {renderAccordionHeader('area', 'エリア', describeAddress(address))}
-            <div className={`px-4 pb-4 space-y-4 ${openSections.area ? '' : 'hidden'}`}>
-              <div>
-                <p className={subLabelClass}>地方</p>
-                <div className="grid grid-cols-3 gap-2">
-                  <label className="flex items-center gap-2 cursor-pointer">
+        {/* エリア */}
+        <section>
+          {renderAccordionHeader('area', 'エリア', describeAddress(address))}
+          <div className={`px-4 pb-4 space-y-4 ${openSections.area ? '' : 'hidden'}`}>
+            <div>
+              <p className={subLabelClass}>地方</p>
+              <div className="grid grid-cols-3 gap-2">
+                <label className="flex items-center gap-2 cursor-pointer">
+                  <input
+                    type="radio"
+                    name="region"
+                    checked={address.region === null}
+                    onChange={() => selectRegion(null)}
+                    className="w-4 h-4 accent-purple-700"
+                  />
+                  <span className="text-sm text-gray-700">すべて</span>
+                </label>
+                {REGIONS.map((region) => (
+                  <label key={region} className="flex items-center gap-2 cursor-pointer">
                     <input
                       type="radio"
                       name="region"
-                      checked={address.region === null}
-                      onChange={() => selectRegion(null)}
+                      checked={address.region === region}
+                      onChange={() => selectRegion(region)}
                       className="w-4 h-4 accent-purple-700"
                     />
-                    <span className="text-sm text-gray-700">すべて</span>
+                    <span className="text-sm text-gray-700">{region}</span>
                   </label>
-                  {REGIONS.map((region) => (
-                    <label key={region} className="flex items-center gap-2 cursor-pointer">
-                      <input
-                        type="radio"
-                        name="region"
-                        checked={address.region === region}
-                        onChange={() => selectRegion(region)}
-                        className="w-4 h-4 accent-purple-700"
-                      />
-                      <span className="text-sm text-gray-700">{region}</span>
-                    </label>
-                  ))}
-                </div>
+                ))}
               </div>
-
-              <div>
-                <p className={subLabelClass}>都道府県（複数選択可）</p>
-                <div className="grid grid-cols-2 gap-2">
-                  {prefectures.map((pref) => (
-                    <label key={pref} className="flex items-center gap-2 cursor-pointer">
-                      <input
-                        type="checkbox"
-                        name={`prefecture-${pref}`}
-                        checked={address.prefectures.includes(pref)}
-                        onChange={() => togglePrefecture(pref)}
-                        className="w-4 h-4 rounded accent-purple-700"
-                      />
-                      <span className="text-sm text-gray-700">{pref}</span>
-                    </label>
-                  ))}
-                </div>
-              </div>
-
-              {cities.length > 0 && (
-                <div>
-                  <p className={subLabelClass}>市区</p>
-                  <div className="grid grid-cols-2 gap-2">
-                    {cities.map((city) => (
-                      <label key={city} className="flex items-center gap-2 cursor-pointer">
-                        <input
-                          type="checkbox"
-                          checked={address.cities.includes(city)}
-                          onChange={() => toggleCity(city)}
-                          className="w-4 h-4 rounded accent-purple-700"
-                        />
-                        <span className="text-sm text-gray-700">{city}</span>
-                      </label>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {wards.length > 0 && (
-                <div>
-                  <p className={subLabelClass}>区</p>
-                  <div className="grid grid-cols-2 gap-2">
-                    {wards.map((ward) => (
-                      <label key={ward} className="flex items-center gap-2 cursor-pointer">
-                        <input
-                          type="checkbox"
-                          checked={address.wards.includes(ward)}
-                          onChange={() => toggleWard(ward)}
-                          className="w-4 h-4 rounded accent-purple-700"
-                        />
-                        <span className="text-sm text-gray-700">{ward}</span>
-                      </label>
-                    ))}
-                  </div>
-                </div>
-              )}
             </div>
-          </section>
 
-          {/* 設備・条件 */}
-          <section>
-            {renderAccordionHeader('facility', '設備・条件', describeFacility(facility))}
-            <div className={`px-4 pb-4 ${openSections.facility ? '' : 'hidden'}`}>
-              <div className="mb-4">
-                <p className={subLabelClass}>最低台数</p>
-                <div className="flex flex-wrap gap-2">
-                  {MIN_MACHINE_OPTIONS.map(({ value, label }) => {
-                    const active = facility.minMachines === value
-                    return (
-                      <button
-                        key={label}
-                        type="button"
-                        name={`min-${value ?? 'none'}`}
-                        aria-pressed={active}
-                        onClick={() => setFacility({ minMachines: value })}
-                        className={`px-3.5 py-1.5 rounded-full text-sm font-medium border transition-colors ${
-                          active
-                            ? 'bg-purple-700 border-purple-700 text-white'
-                            : 'bg-white border-gray-300 text-gray-600 hover:border-purple-400'
-                        }`}
-                      >
-                        {label}
-                      </button>
-                    )
-                  })}
-                </div>
-              </div>
-              <p className={subLabelClass}>こだわり条件</p>
+            <div>
+              <p className={subLabelClass}>都道府県（複数選択可）</p>
               <div className="grid grid-cols-2 gap-2">
-                {FACILITY_TOGGLES.map(({ key, label }) => (
-                  <label key={key} className="flex items-center gap-2 cursor-pointer">
+                {prefectures.map((pref) => (
+                  <label key={pref} className="flex items-center gap-2 cursor-pointer">
                     <input
                       type="checkbox"
-                      name={`facility-${key}`}
-                      checked={facility[key]}
-                      onChange={(e) => setFacility({ [key]: e.target.checked } as Partial<FacilityFilter>)}
+                      name={`prefecture-${pref}`}
+                      checked={address.prefectures.includes(pref)}
+                      onChange={() => togglePrefecture(pref)}
                       className="w-4 h-4 rounded accent-purple-700"
                     />
-                    <span className="text-sm text-gray-700">{label}</span>
+                    <span className="text-sm text-gray-700">{pref}</span>
                   </label>
                 ))}
               </div>
             </div>
-          </section>
 
-          {/* 情報の充実度 */}
-          <section>
-            {renderAccordionHeader('completeness', '情報の充実度', describeCompleteness(draft.completeness))}
-            <div className={`px-4 pb-4 ${openSections.completeness ? '' : 'hidden'}`}>
-              <div className="space-y-2">
-                {COMPLETENESS_OPTIONS.map(({ value, label }) => (
-                  <label key={value} className="flex items-center gap-3 cursor-pointer">
-                    <input
-                      type="radio"
-                      name="completeness"
-                      value={value}
-                      checked={draft.completeness === value}
-                      onChange={() => setCompleteness(value)}
-                      className="w-4 h-4 accent-purple-700"
-                    />
-                    <span className="text-sm text-gray-700">{label}</span>
-                  </label>
-                ))}
+            {cities.length > 0 && (
+              <div>
+                <p className={subLabelClass}>市区</p>
+                <div className="grid grid-cols-2 gap-2">
+                  {cities.map((city) => (
+                    <label key={city} className="flex items-center gap-2 cursor-pointer">
+                      <input
+                        type="checkbox"
+                        checked={address.cities.includes(city)}
+                        onChange={() => toggleCity(city)}
+                        className="w-4 h-4 rounded accent-purple-700"
+                      />
+                      <span className="text-sm text-gray-700">{city}</span>
+                    </label>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {wards.length > 0 && (
+              <div>
+                <p className={subLabelClass}>区</p>
+                <div className="grid grid-cols-2 gap-2">
+                  {wards.map((ward) => (
+                    <label key={ward} className="flex items-center gap-2 cursor-pointer">
+                      <input
+                        type="checkbox"
+                        checked={address.wards.includes(ward)}
+                        onChange={() => toggleWard(ward)}
+                        className="w-4 h-4 rounded accent-purple-700"
+                      />
+                      <span className="text-sm text-gray-700">{ward}</span>
+                    </label>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        </section>
+
+        {/* 設備・条件 */}
+        <section>
+          {renderAccordionHeader('facility', '設備・条件', describeFacility(facility))}
+          <div className={`px-4 pb-4 ${openSections.facility ? '' : 'hidden'}`}>
+            <div className="mb-4">
+              <p className={subLabelClass}>最低台数</p>
+              <div className="flex flex-wrap gap-2">
+                {MIN_MACHINE_OPTIONS.map(({ value, label }) => {
+                  const active = facility.minMachines === value
+                  return (
+                    <button
+                      key={label}
+                      type="button"
+                      name={`min-${value ?? 'none'}`}
+                      aria-pressed={active}
+                      onClick={() => setFacility({ minMachines: value })}
+                      className={`px-3.5 py-1.5 rounded-full text-sm font-medium border transition-colors ${
+                        active
+                          ? 'bg-purple-700 border-purple-700 text-white'
+                          : 'bg-white border-gray-300 text-gray-600 hover:border-purple-400'
+                      }`}
+                    >
+                      {label}
+                    </button>
+                  )
+                })}
               </div>
             </div>
-          </section>
-        </div>
+            <p className={subLabelClass}>こだわり条件</p>
+            <div className="grid grid-cols-2 gap-2">
+              {FACILITY_TOGGLES.map(({ key, label }) => (
+                <label key={key} className="flex items-center gap-2 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    name={`facility-${key}`}
+                    checked={facility[key]}
+                    onChange={(e) => setFacility({ [key]: e.target.checked } as Partial<FacilityFilter>)}
+                    className="w-4 h-4 rounded accent-purple-700"
+                  />
+                  <span className="text-sm text-gray-700">{label}</span>
+                </label>
+              ))}
+            </div>
+          </div>
+        </section>
 
-        {/* スクリーンリーダー向け：結果件数の変化を読み上げる（視覚的には非表示） */}
-        <p className="sr-only" role="status" aria-live="polite">
-          {count !== null ? `絞り込み結果 ${count}件` : ''}
-        </p>
-
-        <div className="flex gap-3 px-5 py-4 border-t border-gray-100">
-          <button
-            onClick={handleReset}
-            className="flex-1 py-3 rounded-xl border border-gray-300 text-sm font-medium text-gray-600 hover:bg-gray-50 active:bg-gray-100 transition-colors"
-          >
-            リセット
-          </button>
-          <button
-            onClick={handleApply}
-            className="flex-[2] py-3 rounded-xl bg-purple-700 text-sm font-medium text-white hover:bg-purple-800 active:bg-purple-900 transition-colors"
-          >
-            {count !== null ? `${count}件を表示` : '適用'}
-          </button>
-        </div>
+        {/* 情報の充実度 */}
+        <section>
+          {renderAccordionHeader('completeness', '情報の充実度', describeCompleteness(draft.completeness))}
+          <div className={`px-4 pb-4 ${openSections.completeness ? '' : 'hidden'}`}>
+            <div className="space-y-2">
+              {COMPLETENESS_OPTIONS.map(({ value, label }) => (
+                <label key={value} className="flex items-center gap-3 cursor-pointer">
+                  <input
+                    type="radio"
+                    name="completeness"
+                    value={value}
+                    checked={draft.completeness === value}
+                    onChange={() => setCompleteness(value)}
+                    className="w-4 h-4 accent-purple-700"
+                  />
+                  <span className="text-sm text-gray-700">{label}</span>
+                </label>
+              ))}
+            </div>
+          </div>
+        </section>
       </div>
-    </>
+
+      {/* スクリーンリーダー向け：結果件数の変化を読み上げる（視覚的には非表示） */}
+      <p className="sr-only" role="status" aria-live="polite">
+        {count !== null ? `絞り込み結果 ${count}件` : ''}
+      </p>
+
+      <div className="flex gap-3 px-5 py-4 border-t border-gray-100">
+        <button
+          onClick={handleReset}
+          className="flex-1 py-3 rounded-xl border border-gray-300 text-sm font-medium text-gray-600 hover:bg-gray-50 active:bg-gray-100 transition-colors"
+        >
+          リセット
+        </button>
+        <button
+          onClick={handleApply}
+          className="flex-[2] py-3 rounded-xl bg-purple-700 text-sm font-medium text-white hover:bg-purple-800 active:bg-purple-900 transition-colors"
+        >
+          {count !== null ? `${count}件を表示` : '適用'}
+        </button>
+      </div>
+    </dialog>
   )
 }

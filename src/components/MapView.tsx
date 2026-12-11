@@ -17,6 +17,7 @@ import { VisuallyHiddenStatus } from './VisuallyHiddenStatus'
 import { CountBadge } from './CountBadge'
 import { useStoreClusterer } from '@/hooks/use-store-clusterer'
 import { trackEvent } from '@/lib/analytics'
+import { buildStoreQueryUrl } from '@/lib/filter-storage'
 
 interface MapViewProps {
   stores: Store[]
@@ -29,6 +30,15 @@ interface MapViewProps {
 const DEFAULT_CENTER = { lat: 35.7337, lng: 139.7394 } // namco巣鴨店付近
 const DEFAULT_ZOOM = 15
 
+/**
+ * 開いている店を ?store= に書き戻す（ADR-0010）。店を開く・閉じるハンドラから呼ぶ。
+ * 詳細画面の店を優先し、無ければ吹き出しの店、どちらも閉じたら null で外す。
+ * 履歴は積まない（replaceState）。共有リンクで開いた直後は誰も呼ばないので ?store= は消えない。
+ */
+function writeStoreUrl(storeId: string | null) {
+  window.history.replaceState(null, '', buildStoreQueryUrl(window.location.href, storeId))
+}
+
 export function MapView({ stores, userLocation, focusStore, onFocusConsumed, onMapClick }: MapViewProps) {
   const map = useMap()
   const [openStoreId, setOpenStoreId] = useState<string | null>(null)
@@ -36,22 +46,38 @@ export function MapView({ stores, userLocation, focusStore, onFocusConsumed, onM
   const [infoFormStore, setInfoFormStore] = useState<Store | null>(null)
   const prevLocationRef = useRef<{ lat: number; lng: number } | null>(null)
 
+  // マーカーのクリックは useStoreClusterer が ref 経由で最新のハンドラを呼ぶため、
+  // detailStore を deps に入れてもマーカーは作り直されない。
   const handleOpen = useCallback((storeId: string) => {
     setOpenStoreId(storeId)
+    writeStoreUrl(detailStore?.id ?? storeId)
     // マーカークリック由来の詳細表示。店名は deps を増やさないため id のみ送る。
     trackEvent('view_store_detail', { store_id: storeId, source: 'marker' })
-  }, [])
+  }, [detailStore])
 
   const { focusMarker } = useStoreClusterer({ stores, onMarkerClick: handleOpen })
 
   const handleClose = useCallback(() => {
     setOpenStoreId(null)
-  }, [])
+    writeStoreUrl(detailStore?.id ?? null)
+  }, [detailStore])
 
   const handleMapClick = useCallback(() => {
     setOpenStoreId(null)
+    writeStoreUrl(detailStore?.id ?? null)
     onMapClick?.()
-  }, [onMapClick])
+  }, [detailStore, onMapClick])
+
+  const handleOpenDetail = useCallback((store: Store) => {
+    setDetailStore(store)
+    writeStoreUrl(store.id)
+  }, [])
+
+  // 詳細を閉じても吹き出しが開いていれば、その店の ID を残す
+  const handleCloseDetail = useCallback(() => {
+    setDetailStore(null)
+    writeStoreUrl(openStoreId)
+  }, [openStoreId])
 
   useEffect(() => {
     if (!map || !userLocation) return
@@ -76,6 +102,7 @@ export function MapView({ stores, userLocation, focusStore, onFocusConsumed, onM
     setOpenStoreId(focusStore.id)
     setDetailStore(focusStore)
     /* eslint-enable react-hooks/set-state-in-effect */
+    writeStoreUrl(focusStore.id)
     // 共有URL（?store=）由来の詳細表示。検索選択もこの経路を通るが、そちらは別途
     // select_search_result を送っているため source は deeplink 代表で計上する。
     trackEvent('view_store_detail', {
@@ -120,7 +147,7 @@ export function MapView({ stores, userLocation, focusStore, onFocusConsumed, onM
           <InfoWindowContent
             store={openStore}
             onClose={handleClose}
-            onOpenDetail={() => setDetailStore(openStore)}
+            onOpenDetail={() => handleOpenDetail(openStore)}
           />
         </InfoWindow>
       )}
@@ -130,7 +157,7 @@ export function MapView({ stores, userLocation, focusStore, onFocusConsumed, onM
     {detailStore && (
       <StoreDetailModal
         store={detailStore}
-        onClose={() => setDetailStore(null)}
+        onClose={handleCloseDetail}
         onOpenInfoForm={() => setInfoFormStore(detailStore)}
       />
     )}

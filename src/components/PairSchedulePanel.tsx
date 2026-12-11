@@ -29,7 +29,10 @@ export function PairSchedulePanel({
   expandedWidthClassName = 'w-[calc(100vw-2rem)]',
   headLabel = '今日',
 }: PairSchedulePanelProps = {}) {
-  const view = useMemo(() => buildPairScheduleView(pairSchedule, now ?? new Date()), [now])
+  // 「今日」はマウント時に一度だけ決める（描画のたびに new Date() を呼ばない・react/purity）。
+  // ラスサバに切り替えてパネルが出るたびにマウントされるので、そのつど取り直される
+  const [mountedAt] = useState(() => new Date())
+  const view = useMemo(() => buildPairScheduleView(pairSchedule, now ?? mountedAt), [now, mountedAt])
   const [expanded, setExpanded] = useState(false)
 
   // 畳んだ状態の見出し: 対象日のモード（未公開時は注意喚起）

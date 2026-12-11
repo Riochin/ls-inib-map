@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useEffectEvent, useRef, useState } from 'react'
 import { useMap, useMapsLibrary } from '@vis.gl/react-google-maps'
 import { MarkerClusterer, type Renderer } from '@googlemaps/markerclusterer'
 import type { Store } from '@/types/store'
@@ -155,13 +155,10 @@ export function useStoreClusterer({ stores, onMarkerClick }: UseStoreClustererPa
   // 店舗ID→クリックリスナーのハンドル。マーカー破棄時に解放してリークを防ぐ
   const listenersRef = useRef<Map<string, google.maps.MapsEventListener>>(new Map())
 
-  // クリックハンドラは ref 経由で参照し、ハンドラ差し替えでマーカーを再生成しない。
-  // ref 書き込みはレンダー中ではなく effect 内で行う（current は非同期のクリック
-  // コールバックでのみ読まれるため commit 後更新で十分・react-hooks/refs 準拠）
-  const onMarkerClickRef = useRef(onMarkerClick)
-  useEffect(() => {
-    onMarkerClickRef.current = onMarkerClick
-  })
+  // クリックハンドラは Effect Event で受け取り、常に最新の onMarkerClick を呼ぶ。
+  // マーカー追加の effect の依存配列には入れない（入れるとハンドラ差し替えのたびに
+  // マーカーを作り直すことになる）。呼ぶのはその effect で登録するクリックリスナーから。
+  const handleMarkerClick = useEffectEvent(onMarkerClick)
 
   // クラスタラの初期化とアンマウント時のクリーンアップ（renderer に AdvancedMarkerElement を使うため marker ライブラリ必須）
   useEffect(() => {
@@ -214,7 +211,7 @@ export function useStoreClusterer({ stores, onMarkerClick }: UseStoreClustererPa
         gmpClickable: true,
         title: markerTitle(store),
       })
-      const listener = marker.addListener('gmp-click', () => onMarkerClickRef.current(id))
+      const listener = marker.addListener('gmp-click', () => handleMarkerClick(id))
       listenersRef.current.set(id, listener)
       markerHasJojoRef.current.set(marker, store.games.includes('jojo-ls'))
       markerSigRef.current.set(id, markerSignature(store))

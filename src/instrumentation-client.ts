@@ -16,14 +16,7 @@ if (dsn) {
     sendDefaultPii: false,
     // エラーは取りこぼしなく全件、パフォーマンストレースは低頻度サンプリング。
     tracesSampleRate: 0.1,
-    // 通常セッションも1割程度サンプリングし、エラー発生時は高確率で記録。
-    replaysSessionSampleRate: 0.1,
-    replaysOnErrorSampleRate: 1.0,
-    integrations: [
-      // maskAllText / blockAllMedia / maskAllInputs はデフォルト true。
-      // 明示オーバーライドはせず、フォーム入力等が写らない状態を維持する。
-      Sentry.replayIntegration(),
-    ],
+    // Session Replay は使わない（ほぼ見ておらず、全ページのバンドルを重くするため）。
     beforeSend(event) {
       // sendDefaultPii=false でも念のための二重防御として user 情報を除去。
       if (event.user) {

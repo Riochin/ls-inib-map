@@ -13,6 +13,10 @@
       "machineCounts": {
         "jojo-ls": 2,
         "gundam-exvs": 8
+      },
+      "countBaselines": {
+        "jojo-ls": 3,
+        "gundam-exvs": 10
       }
     },
     "07906e9552bc": {
@@ -22,6 +26,9 @@
       "remarks": "2026年8月9日をもって閉店したとの情報があります。",
       "machineCounts": {
         "gundam-exvs": 8
+      },
+      "countBaselines": {
+        "gundam-exvs": 9
       }
     },
     "0a3697626fe5": {
@@ -36,6 +43,10 @@
       "lat": 37.4578494,
       "lng": 138.8131163,
       "machineCounts": {
+        "jojo-ls": 3,
+        "gundam-exvs": 10
+      },
+      "countBaselines": {
         "jojo-ls": 3,
         "gundam-exvs": 10
       },
@@ -55,6 +66,9 @@
       "remarks": "お手洗いはイニブ筐体のすぐ裏手にあります。",
       "machineCounts": {
         "gundam-exvs": 8
+      },
+      "countBaselines": {
+        "gundam-exvs": 9
       }
     },
     "20a5efd3c27f": {
@@ -63,6 +77,10 @@
       "updatedAt": "2026-06-19",
       "machineCounts": {
         "jojo-ls": 3,
+        "gundam-exvs": 14
+      },
+      "countBaselines": {
+        "jojo-ls": 0,
         "gundam-exvs": 14
       },
       "smoking": "yes"
@@ -74,6 +92,10 @@
       "machineCounts": {
         "jojo-ls": 10,
         "gundam-exvs": 24
+      },
+      "countBaselines": {
+        "jojo-ls": 12,
+        "gundam-exvs": 30
       },
       "businessHours": "10:00〜23:00",
       "floor": "地下1階",
@@ -105,6 +127,10 @@
         "jojo-ls": 3,
         "gundam-exvs": 14
       },
+      "countBaselines": {
+        "jojo-ls": 3,
+        "gundam-exvs": 14
+      },
       "businessHours": "9:00〜翌0:00",
       "floor": "1F",
       "smoking": "yes",
@@ -127,6 +153,9 @@
       "machineCounts": {
         "gundam-exvs": 14
       },
+      "countBaselines": {
+        "gundam-exvs": 18
+      },
       "floor": "地下1F",
       "hasRecordingByGame": {
         "gundam-exvs": "yes"
@@ -142,6 +171,9 @@
       "machineCounts": {
         "gundam-exvs": 12
       },
+      "countBaselines": {
+        "gundam-exvs": 15
+      },
       "hasStreamingByGame": {
         "gundam-exvs": "yes"
       }
@@ -153,6 +185,9 @@
       "closed": true,
       "machineCounts": {
         "jojo-ls": 24
+      },
+      "countBaselines": {
+        "jojo-ls": 0
       },
       "floor": "どっちも地下２階",
       "smoking": "no",
@@ -175,6 +210,9 @@
       "machineCounts": {
         "gundam-exvs": 6
       },
+      "countBaselines": {
+        "gundam-exvs": 8
+      },
       "businessHours": "10:00-23:00",
       "hasRecordingByGame": {
         "jojo-ls": "yes"
@@ -185,25 +223,30 @@
     },
     "3ec1f3534a2a": {
       "source": "admin",
-      "note": "福井レジャーランド板垣 ピン位置修正（Issue #81）。住所ジオコードが南へズレていたのを店名ROOFTOP（下馬3丁目・交差点付近）へ補正。@kiyo_general。ラスサバ2台・イニブ18台・喫煙所あり（Issue #123/#134）。v2.3.5: 配信台/録画台をタイトル別化。Issue #166で再報告（録画ラスサバなし/イニブ不明・配信ラスサバなし/イニブ不明、SNS未記入＝未確認）。ラスサバ側を反映、イニブ側は不明のまま。Issue #473（SNS未記入・未確認）: 録画台(ラスサバ)あり（旧値: なし→新報告を採用）。喫煙所あり・配信台(ラスサバ)なしは既存値と一致、イニブの録画/配信は不明のため据置。Issue #520（SNS提供=確定・お礼不可）: 営業時間10:00〜24:00・フロア ワンフロア（新規）。喫煙所あり・録画台(ラスサバ)あり・配信台(ラスサバ)なしは既存値と一致（録画台(ラスサバ)はSNS提供で確定扱いに）、イニブの録画/配信は不明のため据置。",
-      "updatedAt": "2026-11-03",
+      "note": "福井レジャーランド板垣 ピン位置修正（Issue #81）。住所ジオコードが南へズレていたのを店名ROOFTOP（下馬3丁目・交差点付近）へ補正。@kiyo_general。ラスサバ2台・イニブ18台・喫煙所あり（Issue #123/#134）。v2.3.5: 配信台/録画台をタイトル別化。Issue #166で再報告（録画ラスサバなし/イニブ不明・配信ラスサバなし/イニブ不明、SNS未記入＝未確認）。ラスサバ側を反映、イニブ側は不明のまま。Issue #473（SNS未記入・未確認）: 録画台(ラスサバ)あり（旧値: なし→新報告を採用）。喫煙所あり・配信台(ラスサバ)なしは既存値と一致、イニブの録画/配信は不明のため据置。Issue #520（SNS提供=確定・お礼不可）: 営業時間10:00〜24:00・フロア ワンフロア（新規）。喫煙所あり・録画台(ラスサバ)あり・配信台(ラスサバ)なしは既存値と一致（録画台(ラスサバ)はSNS提供で確定扱いに）、イニブの録画/配信は不明のため据置。 Issue #554/#556 @KELENMYE(SNS提供=確定・#554お礼可/#556お礼不可): イニブ16台＋ライブモニター2台（旧値: 18→新報告を採用）・ラスサバ2台・録画台(ラスサバ/イニブ)あり・配信台(ラスサバ)なし/(イニブ)あり。営業時間/フロア/喫煙所は既存値と一致。",
+      "updatedAt": "2026-12-05",
       "lat": 36.0422008,
       "lng": 136.2336664,
       "businessHours": "10:00〜24:00",
       "floor": "ワンフロア",
       "machineCounts": {
         "jojo-ls": 2,
+        "gundam-exvs": 16
+      },
+      "countBaselines": {
+        "jojo-ls": 2,
         "gundam-exvs": 18
       },
       "smoking": "yes",
       "hasRecordingByGame": {
         "jojo-ls": "yes",
-        "gundam-exvs": "unknown"
+        "gundam-exvs": "yes"
       },
       "hasStreamingByGame": {
         "jojo-ls": "no",
-        "gundam-exvs": "unknown"
-      }
+        "gundam-exvs": "yes"
+      },
+      "remarks": "イニブは16台＋ライブモニター2台です（6台列と5台＋5台列それぞれにライブモニター各1台を接続、いずれも録画可）。配信台は店舗奥側の5台列の一番奥にあります。"
     },
     "40beebc2cba3": {
       "source": "user-report",
@@ -211,6 +254,10 @@
       "updatedAt": "2026-07-26",
       "remarks": "配信は１週間前までの事前連絡が必要です。ラスサバ６台での交流モードは利用できません。",
       "machineCounts": {
+        "jojo-ls": 6,
+        "gundam-exvs": 18
+      },
+      "countBaselines": {
         "jojo-ls": 6,
         "gundam-exvs": 18
       },
@@ -231,6 +278,9 @@
       "note": "namco池袋 ラスサバ10台で確定（Issue #99）。報告者=管理者確認済み。Issue #463 @ls_boushi（SNS提供=確定・お礼可）: 営業10:00〜23:00・地下1階・決済(PayPay/d払い/楽天ペイ/nanaco/iD/WAON/交通系IC)・配信台(ラスサバ)あり。",
       "updatedAt": "2026-09-24",
       "machineCounts": {
+        "jojo-ls": 10
+      },
+      "countBaselines": {
         "jojo-ls": 10
       },
       "businessHours": "10:00〜23:00",
@@ -255,6 +305,10 @@
       "machineCounts": {
         "jojo-ls": 4,
         "gundam-exvs": 9
+      },
+      "countBaselines": {
+        "jojo-ls": 4,
+        "gundam-exvs": 9
       }
     },
     "4a4912e8ada8": {
@@ -262,6 +316,10 @@
       "note": "ゲームポイントシャトーEX ラスサバ4台・イニブ14台・2F・喫煙所あり（屋外1F）・配信台あり（Issue #129）。v2.3.5: 配信台/録画台をタイトル別化。公式サイト(ex-kyobashi.com)でイニブ・ラスサバ両タイトルに配信PC＋録画機完備を確認＝両方あり。",
       "updatedAt": "2026-06-23",
       "machineCounts": {
+        "jojo-ls": 4,
+        "gundam-exvs": 14
+      },
+      "countBaselines": {
         "jojo-ls": 4,
         "gundam-exvs": 14
       },
@@ -283,6 +341,9 @@
       "machineCounts": {
         "gundam-exvs": 28
       },
+      "countBaselines": {
+        "gundam-exvs": 28
+      },
       "businessHours": "10:00〜0:45",
       "floor": "3階",
       "smoking": "yes",
@@ -300,6 +361,9 @@
       "machineCounts": {
         "gundam-exvs": 4
       },
+      "countBaselines": {
+        "gundam-exvs": 5
+      },
       "lat": 33.3251978,
       "lng": 130.9114515
     },
@@ -310,6 +374,9 @@
       "remarks": "イニブは筐体4台＋ライブモニター1台です（公式表記の5台はモニター込みの数）。",
       "machineCounts": {
         "gundam-exvs": 4
+      },
+      "countBaselines": {
+        "gundam-exvs": 5
       },
       "businessHours": "10:00〜23:45",
       "floorByGame": {
@@ -331,6 +398,10 @@
         "jojo-ls": 3,
         "gundam-exvs": 9
       },
+      "countBaselines": {
+        "jojo-ls": 3,
+        "gundam-exvs": 9
+      },
       "smoking": "yes",
       "hasRecordingByGame": {
         "jojo-ls": "unknown",
@@ -346,6 +417,10 @@
       "note": "上越レジャーランボウル ラスサバ3台・イニブ7台・喫煙所あり（Issue #137）。Issue #333（SNS未記入・未確認）: 営業9:00〜24:00・フロア1F・録画台(ラスサバ)なし・配信台(ラスサバ)なし。喫煙所は既報と一致。",
       "updatedAt": "2026-07-13",
       "machineCounts": {
+        "jojo-ls": 3,
+        "gundam-exvs": 7
+      },
+      "countBaselines": {
         "jojo-ls": 3,
         "gundam-exvs": 7
       },
@@ -366,6 +441,9 @@
       "machineCounts": {
         "gundam-exvs": 16
       },
+      "countBaselines": {
+        "gundam-exvs": 17
+      },
       "businessHours": "平日 10:00〜23:59",
       "floor": "南館5階",
       "hasRecordingByGame": {
@@ -383,10 +461,16 @@
         "jojo-ls": 12,
         "gundam-exvs": 59
       },
+      "countBaselines": {
+        "jojo-ls": 12,
+        "gundam-exvs": 59
+      },
       "businessHours": "10:00〜24:00",
       "floor": "3F",
       "smoking": "no",
-      "payments": ["交通系IC（Suica/PASMOなど）"],
+      "payments": [
+        "交通系IC（Suica/PASMOなど）"
+      ],
       "hasRecordingByGame": {
         "jojo-ls": "unknown",
         "gundam-exvs": "unknown"
@@ -407,10 +491,19 @@
       "machineCounts": {
         "jojo-ls": 3
       },
+      "countBaselines": {
+        "jojo-ls": 5
+      },
       "businessHours": "10:00〜23:00",
       "floor": "2F",
       "smoking": "no",
-      "payments": ["交通系IC（Suica/PASMOなど）", "d払い", "PayPay", "楽天ペイ", "nanaco"],
+      "payments": [
+        "交通系IC（Suica/PASMOなど）",
+        "d払い",
+        "PayPay",
+        "楽天ペイ",
+        "nanaco"
+      ],
       "hasRecordingByGame": {
         "jojo-ls": "no",
         "gundam-exvs": "no"
@@ -440,10 +533,16 @@
         "jojo-ls": 4,
         "gundam-exvs": 22
       },
+      "countBaselines": {
+        "jojo-ls": 4,
+        "gundam-exvs": 25
+      },
       "businessHours": "9:00～0:00",
       "floor": "4F",
       "smoking": "yes",
-      "payments": ["交通系IC（Suica/PASMOなど）"],
+      "payments": [
+        "交通系IC（Suica/PASMOなど）"
+      ],
       "hasRecordingByGame": {
         "jojo-ls": "no",
         "gundam-exvs": "yes"
@@ -458,6 +557,9 @@
       "updatedAt": "2026-06-10",
       "machineCounts": {
         "gundam-exvs": 10
+      },
+      "countBaselines": {
+        "gundam-exvs": 11
       }
     },
     "7fe925f86f0f": {
@@ -467,6 +569,9 @@
       "remarks": "イニブは筐体4台＋ライブモニター1台です（公式表記の5台はモニター込みの数）。",
       "machineCounts": {
         "gundam-exvs": 4
+      },
+      "countBaselines": {
+        "gundam-exvs": 5
       }
     },
     "809ce2bb59b4": {
@@ -476,6 +581,10 @@
       "machineCounts": {
         "jojo-ls": 4,
         "gundam-exvs": 4
+      },
+      "countBaselines": {
+        "jojo-ls": 4,
+        "gundam-exvs": 7
       },
       "floorByGame": {
         "jojo-ls": "1F",
@@ -498,6 +607,10 @@
       "lat": 36.5839552,
       "lng": 136.6215528,
       "machineCounts": {
+        "jojo-ls": 3,
+        "gundam-exvs": 9
+      },
+      "countBaselines": {
         "jojo-ls": 3,
         "gundam-exvs": 9
       },
@@ -525,6 +638,9 @@
       "updatedAt": "2026-06-12",
       "machineCounts": {
         "jojo-ls": 5
+      },
+      "countBaselines": {
+        "jojo-ls": 6
       }
     },
     "a4bf5a4b8d0b": {
@@ -534,9 +650,21 @@
       "machineCounts": {
         "jojo-ls": 2
       },
+      "countBaselines": {
+        "jojo-ls": 4
+      },
       "businessHours": "10:00〜翌0:00",
       "smoking": "yes",
-      "payments": ["交通系IC（Suica/PASMOなど）", "d払い", "LINE Pay", "WAON", "QUICPay", "PayPay", "楽天ペイ", "nanaco"],
+      "payments": [
+        "交通系IC（Suica/PASMOなど）",
+        "d払い",
+        "LINE Pay",
+        "WAON",
+        "QUICPay",
+        "PayPay",
+        "楽天ペイ",
+        "nanaco"
+      ],
       "hasRecordingByGame": {
         "jojo-ls": "yes",
         "gundam-exvs": "yes"
@@ -547,6 +675,10 @@
       "note": "オアシスさん",
       "updatedAt": "2026-06-09",
       "machineCounts": {
+        "jojo-ls": 4,
+        "gundam-exvs": 9
+      },
+      "countBaselines": {
         "jojo-ls": 4,
         "gundam-exvs": 9
       }
@@ -560,24 +692,59 @@
       "machineCounts": {
         "gundam-exvs": 4
       },
+      "countBaselines": {
+        "gundam-exvs": 9
+      },
       "floor": "2F",
       "smoking": "yes"
     },
     "c2a6953ae8f9": {
       "source": "admin",
-      "note": "GiGO スマーク伊勢崎 イニブ台数修正（マップ3台→実際2台, Issue #75）。@UrUshihara_M。",
-      "updatedAt": "2026-06-10",
+      "note": "GiGO スマーク伊勢崎 イニブ台数修正（マップ3台→実際2台, Issue #75）。@UrUshihara_M。 Issue #564（SNS未記入・未確認）: フロア(イニブ)3階・録画台/配信台(イニブ)なし。位置ズレ報告（ピンの建物は正しいが筐体は施設西側の最南西の角）はremarksに記載、座標は据置。",
+      "updatedAt": "2026-12-05",
       "machineCounts": {
         "gundam-exvs": 2
-      }
+      },
+      "countBaselines": {
+        "gundam-exvs": 3
+      },
+      "floorByGame": {
+        "gundam-exvs": "3階"
+      },
+      "hasRecordingByGame": {
+        "gundam-exvs": "no"
+      },
+      "hasStreamingByGame": {
+        "gundam-exvs": "no"
+      },
+      "attributeSources": {
+        "floor": "user-report",
+        "hasRecordingByGame": "user-report",
+        "hasStreamingByGame": "user-report"
+      },
+      "remarks": "筐体は施設内（くの字型）の西側、最も南西の角にあるとの報告があります。"
     },
     "c5cf6ac3661e": {
       "source": "admin",
-      "note": "フクイレジャーランドワイプラザ イニブ筐体4台＋ライブモニター1台（公式5→筐体4, Issue #80）。@kiyo_general。お礼可。",
-      "updatedAt": "2026-06-12",
-      "remarks": "イニブは筐体4台＋ライブモニター1台です（公式表記の5台はモニター込みの数）。",
+      "note": "フクイレジャーランドワイプラザ イニブ筐体4台＋ライブモニター1台（公式5→筐体4, Issue #80）。@kiyo_general。お礼可。 Issue #569（SNS提供=確定・メンション不可）: イニブ4台・営業6:00〜24:00・フロア(イニブ)ワンフロア（2階）・喫煙所あり・録画台/配信台なし・設置場所は北側ボウリングレーン裏。24時間営業だがテレビゲーム等は深夜閉鎖。",
+      "updatedAt": "2026-12-11",
+      "remarks": "イニブは筐体4台＋ライブモニター1台です（公式表記の5台はモニター込みの数）。設置場所は店舗北側（金沢方向）のボウリングレーン裏側で、南側（福井市街地方向）のビデオゲームコーナーではありません。施設は24時間営業ですが、テレビゲームなどは深夜閉鎖です。",
       "machineCounts": {
         "gundam-exvs": 4
+      },
+      "countBaselines": {
+        "gundam-exvs": 5
+      },
+      "businessHours": "6:00〜24:00",
+      "smoking": "yes",
+      "floorByGame": {
+        "gundam-exvs": "ワンフロア（2階）"
+      },
+      "hasRecordingByGame": {
+        "gundam-exvs": "no"
+      },
+      "hasStreamingByGame": {
+        "gundam-exvs": "no"
       }
     },
     "c63f86f0b751": {
@@ -586,6 +753,9 @@
       "updatedAt": "2026-06-10",
       "machineCounts": {
         "gundam-exvs": 8
+      },
+      "countBaselines": {
+        "gundam-exvs": 9
       }
     },
     "caeb68c472ce": {
@@ -594,6 +764,9 @@
       "updatedAt": "2026-06-25",
       "machineCounts": {
         "gundam-exvs": 8
+      },
+      "countBaselines": {
+        "gundam-exvs": 9
       },
       "businessHours": "10:00〜1:00",
       "floor": "3F",
@@ -604,10 +777,24 @@
     },
     "cf6a353b751e": {
       "source": "admin",
-      "note": "GiGO 福井 イニブ筐体4台＋リプレイ1台（公式5→筐体4, Issue #79）。@kiyo_general。メンション不可（お礼希望なし）。",
-      "updatedAt": "2026-06-12",
+      "note": "GiGO 福井 イニブ筐体4台＋リプレイ1台（公式5→筐体4, Issue #79）。@kiyo_general。メンション不可（お礼希望なし）。 Issue #552/#553 @KELENMYE(SNS提供=確定・お礼不可): 営業時間6:00〜24:00（#553。旧報告#552: 平日10:00〜24:00/休日9:00〜24:00→新報告を採用）・フロア(イニブ)ワンフロア（2階）・喫煙所あり・録画台/配信台(イニブ)なし・イニブ4台は既存値と一致。 Issue #568（SNS提供=確定・お礼不可）: 営業6:00〜24:00等は既存値と一致、イニブは筐体4+ライブモニター1。ボウリングレーン裏の設置場所の補足はワイプラザ（c5cf6ac3661e）の情報だったため remarks から移動。Issue #570（SNS未記入・重複）: イニブ4台・営業10:00〜24:00・ワンフロア（2階）・喫煙所あり・録画台/配信台なし。営業時間は確定報告(#568/#553の6:00〜24:00)を優先し既存値を維持。",
+      "updatedAt": "2026-12-11",
       "machineCounts": {
         "gundam-exvs": 4
+      },
+      "countBaselines": {
+        "gundam-exvs": 5
+      },
+      "businessHours": "6:00〜24:00",
+      "smoking": "yes",
+      "floorByGame": {
+        "gundam-exvs": "ワンフロア（2階）"
+      },
+      "hasRecordingByGame": {
+        "gundam-exvs": "no"
+      },
+      "hasStreamingByGame": {
+        "gundam-exvs": "no"
       }
     },
     "d3d5ea015d5f": {
@@ -617,6 +804,10 @@
       "machineCounts": {
         "jojo-ls": 2,
         "gundam-exvs": 13
+      },
+      "countBaselines": {
+        "jojo-ls": 0,
+        "gundam-exvs": 9
       },
       "businessHours": "10:00〜21:00",
       "floor": "イオンモール東館2F",
@@ -645,6 +836,10 @@
       "machineCounts": {
         "jojo-ls": 3,
         "gundam-exvs": 8
+      },
+      "countBaselines": {
+        "jojo-ls": 3,
+        "gundam-exvs": 9
       }
     },
     "ec36fcabd4d3": {
@@ -652,6 +847,9 @@
       "note": "オアシスさん",
       "updatedAt": "2026-06-09",
       "machineCounts": {
+        "gundam-exvs": 9
+      },
+      "countBaselines": {
         "gundam-exvs": 9
       }
     },
@@ -662,6 +860,9 @@
       "remarks": "録画・配信の設備はありません。電子マネーは使えません。",
       "machineCounts": {
         "gundam-exvs": 2
+      },
+      "countBaselines": {
+        "gundam-exvs": 3
       }
     },
     "f94e47ba4311": {
@@ -670,6 +871,9 @@
       "updatedAt": "2026-09-24",
       "machineCounts": {
         "jojo-ls": 4
+      },
+      "countBaselines": {
+        "jojo-ls": 6
       },
       "businessHours": "10:00〜23:50（土日祝は9:00〜）",
       "floor": "1F",
@@ -691,6 +895,9 @@
       "machineCounts": {
         "gundam-exvs": 5
       },
+      "countBaselines": {
+        "gundam-exvs": 5
+      },
       "hasRecordingByGame": {
         "gundam-exvs": "yes"
       },
@@ -703,6 +910,9 @@
       "note": "ラウンドワン町田 Issue #151 @AzukiBAR1800（お礼可）。ラスサバ4台・イニブ18台(マップ値据置・未確定/#171)・営業10:00〜0:59（アミューズメントコーナー）・2F・喫煙所あり・録画台あり・配信台なし。報告者=ラスサバ勢のため台数はラスサバのみ確定、録画/配信もラスサバ側に割当。録画はRound1のGR-HD録画機（EXVS.2IB設置店）＝イニブ側も録画ありと判断、配信はイニブ不明。Issue #354（SNS未記入・未確認）: フロアをラスサバ2F・イニブ1Fに分離（従来は単一フロア表記2Fだったが、イニブは別階と判明）。配信台(イニブ)なしを追加確認（従来不明）。録画台(イニブ)あり・喫煙所あり・営業時間は既報と一致。",
       "updatedAt": "2026-07-21",
       "machineCounts": {
+        "jojo-ls": 4
+      },
+      "countBaselines": {
         "jojo-ls": 4
       },
       "businessHours": "10:00〜0:59（アミューズメントコーナー）",
@@ -727,6 +937,9 @@
       "machineCounts": {
         "jojo-ls": 2
       },
+      "countBaselines": {
+        "jojo-ls": 2
+      },
       "businessHours": "10:00〜24:00",
       "floor": "2F",
       "smoking": "yes",
@@ -746,10 +959,16 @@
       "machineCounts": {
         "jojo-ls": 3
       },
+      "countBaselines": {
+        "jojo-ls": 3
+      },
       "businessHours": "9:00〜24:00",
       "floor": "2F",
       "smoking": "yes",
-      "payments": ["PayPay", "交通系IC（Suica/PASMOなど）"],
+      "payments": [
+        "PayPay",
+        "交通系IC（Suica/PASMOなど）"
+      ],
       "hasRecordingByGame": {
         "jojo-ls": "unknown",
         "gundam-exvs": "unknown"
@@ -764,6 +983,9 @@
       "note": "タイトーステーション横浜西口五番街 Issue #155 @AzukiBAR1800（お礼可）。ラスサバ4台・イニブ19台(マップ値据置・未確定/#171)・営業09:00〜23:45・5F・喫煙所あり・録画台なし・配信台なし。報告者=ラスサバ勢のため台数はラスサバのみ確定、録画/配信もラスサバ側に割当・イニブ側は不明。",
       "updatedAt": "2026-06-23",
       "machineCounts": {
+        "jojo-ls": 4
+      },
+      "countBaselines": {
         "jojo-ls": 4
       },
       "businessHours": "09:00〜23:45",
@@ -785,6 +1007,9 @@
       "machineCounts": {
         "jojo-ls": 4
       },
+      "countBaselines": {
+        "jojo-ls": 4
+      },
       "floor": "3F",
       "smoking": "yes",
       "hasRecordingByGame": {
@@ -803,6 +1028,9 @@
       "machineCounts": {
         "jojo-ls": 4
       },
+      "countBaselines": {
+        "jojo-ls": 4
+      },
       "floor": "地下1F",
       "hasRecordingByGame": {
         "jojo-ls": "unknown",
@@ -818,6 +1046,9 @@
       "note": "Amusement＆Game MAGHREB Issue #158 @AzukiBAR1800（お礼可）。ラスサバ1台・イニブ9台(マップ値据置・未確定/#171)・営業10:00〜24:00・1F・喫煙所あり・録画台なし・配信台なし。報告者=ラスサバ勢のため台数はラスサバのみ確定、録画/配信もラスサバ側に割当・イニブ側は不明。",
       "updatedAt": "2026-06-23",
       "machineCounts": {
+        "jojo-ls": 1
+      },
+      "countBaselines": {
         "jojo-ls": 1
       },
       "businessHours": "10:00〜24:00",
@@ -850,7 +1081,13 @@
       "updatedAt": "2026-08-17",
       "floor": "地下1F",
       "smoking": "no",
-      "payments": ["交通系IC（Suica/PASMOなど）", "PayPay", "楽天ペイ", "iD", "nanaco"],
+      "payments": [
+        "交通系IC（Suica/PASMOなど）",
+        "PayPay",
+        "楽天ペイ",
+        "iD",
+        "nanaco"
+      ],
       "hasRecordingByGame": {
         "jojo-ls": "no",
         "gundam-exvs": "no"
@@ -898,6 +1135,10 @@
       "machineCounts": {
         "jojo-ls": 2,
         "gundam-exvs": 6
+      },
+      "countBaselines": {
+        "jojo-ls": 2,
+        "gundam-exvs": 7
       },
       "businessHours": "10:00〜24:00",
       "floor": "3F",
@@ -961,6 +1202,9 @@
       "machineCounts": {
         "gundam-exvs": 12
       },
+      "countBaselines": {
+        "gundam-exvs": 14
+      },
       "smoking": "yes",
       "hasRecordingByGame": {
         "jojo-ls": "yes",
@@ -976,6 +1220,9 @@
       "updatedAt": "2026-06-26",
       "machineCounts": {
         "gundam-exvs": 4
+      },
+      "countBaselines": {
+        "gundam-exvs": 5
       },
       "floor": "1F",
       "smoking": "yes",
@@ -993,6 +1240,9 @@
       "machineCounts": {
         "gundam-exvs": 8
       },
+      "countBaselines": {
+        "gundam-exvs": 9
+      },
       "businessHours": "9:00-24:00",
       "floor": "5F",
       "hasRecordingByGame": {
@@ -1008,6 +1258,9 @@
       "updatedAt": "2026-06-26",
       "machineCounts": {
         "gundam-exvs": 8
+      },
+      "countBaselines": {
+        "gundam-exvs": 9
       },
       "businessHours": "9:00-24:00",
       "floor": "2階",
@@ -1025,10 +1278,18 @@
       "machineCounts": {
         "gundam-exvs": 40
       },
+      "countBaselines": {
+        "gundam-exvs": 44
+      },
       "businessHours": "10:00-23:00",
       "floor": "B1",
       "smoking": "no",
-      "payments": ["交通系IC（Suica/PASMOなど）", "d払い", "nanaco", "iD"],
+      "payments": [
+        "交通系IC（Suica/PASMOなど）",
+        "d払い",
+        "nanaco",
+        "iD"
+      ],
       "hasRecordingByGame": {
         "gundam-exvs": "no"
       },
@@ -1044,10 +1305,23 @@
       "machineCounts": {
         "gundam-exvs": 6
       },
+      "countBaselines": {
+        "gundam-exvs": 7
+      },
       "businessHours": "10:00-23:00",
       "floor": "4階",
       "smoking": "no",
-      "payments": ["交通系IC（Suica/PASMOなど）", "nanaco", "iD", "楽天ペイ", "QUICPay", "WAON", "PayPay", "LINE Pay", "d払い"],
+      "payments": [
+        "交通系IC（Suica/PASMOなど）",
+        "nanaco",
+        "iD",
+        "楽天ペイ",
+        "QUICPay",
+        "WAON",
+        "PayPay",
+        "LINE Pay",
+        "d払い"
+      ],
       "hasRecordingByGame": {
         "gundam-exvs": "no"
       },
@@ -1062,10 +1336,20 @@
       "machineCounts": {
         "gundam-exvs": 36
       },
+      "countBaselines": {
+        "gundam-exvs": 39
+      },
       "businessHours": "10:00〜23:30",
       "floor": "3F",
       "smoking": "yes",
-      "payments": ["交通系IC（Suica/PASMOなど）", "PayPay", "nanaco", "iD", "WAON", "d払い"],
+      "payments": [
+        "交通系IC（Suica/PASMOなど）",
+        "PayPay",
+        "nanaco",
+        "iD",
+        "WAON",
+        "d払い"
+      ],
       "hasRecordingByGame": {
         "gundam-exvs": "yes"
       },
@@ -1090,6 +1374,10 @@
         "jojo-ls": 2,
         "gundam-exvs": 5
       },
+      "countBaselines": {
+        "jojo-ls": 3,
+        "gundam-exvs": 5
+      },
       "businessHours": "10:00〜23:00",
       "floor": "2F",
       "smoking": "yes",
@@ -1110,6 +1398,9 @@
       "remarks": "ラスサバの筐体は他店舗へ移設されたという情報があります（店員さん談・移設先は不明）。",
       "machineCounts": {
         "jojo-ls": 0
+      },
+      "countBaselines": {
+        "jojo-ls": 2
       }
     },
     "d5e00a38988d": {
@@ -1118,6 +1409,9 @@
       "updatedAt": "2026-06-28",
       "machineCounts": {
         "jojo-ls": 4
+      },
+      "countBaselines": {
+        "jojo-ls": 12
       },
       "businessHours": "10:00〜翌3:00",
       "floor": "1F",
@@ -1147,6 +1441,9 @@
       "updatedAt": "2026-06-29",
       "machineCounts": {
         "jojo-ls": 2
+      },
+      "countBaselines": {
+        "jojo-ls": 3
       }
     },
     "74f2970702de": {
@@ -1224,10 +1521,23 @@
       "machineCounts": {
         "gundam-exvs": 8
       },
+      "countBaselines": {
+        "gundam-exvs": 9
+      },
       "businessHours": "08:00〜23:00",
       "floor": "2F",
       "smoking": "no",
-      "payments": ["交通系IC（Suica/PASMOなど）", "d払い", "LINE Pay", "WAON", "QUICPay", "PayPay", "楽天ペイ", "nanaco", "iD"],
+      "payments": [
+        "交通系IC（Suica/PASMOなど）",
+        "d払い",
+        "LINE Pay",
+        "WAON",
+        "QUICPay",
+        "PayPay",
+        "楽天ペイ",
+        "nanaco",
+        "iD"
+      ],
       "hasRecordingByGame": {
         "gundam-exvs": "no"
       },
@@ -1256,6 +1566,9 @@
       "machineCounts": {
         "gundam-exvs": 6
       },
+      "countBaselines": {
+        "gundam-exvs": 7
+      },
       "businessHours": "10:00〜24:00",
       "floorByGame": {
         "gundam-exvs": "1F"
@@ -1272,10 +1585,16 @@
       "machineCounts": {
         "gundam-exvs": 16
       },
+      "countBaselines": {
+        "gundam-exvs": 18
+      },
       "businessHours": "10:00〜24:00",
       "floor": "地下1階",
       "smoking": "yes",
-      "payments": ["PayPay", "QUICPay"],
+      "payments": [
+        "PayPay",
+        "QUICPay"
+      ],
       "hasRecordingByGame": {
         "jojo-ls": "no"
       },
@@ -1293,6 +1612,9 @@
       "updatedAt": "2026-10-12",
       "machineCounts": {
         "gundam-exvs": 8
+      },
+      "countBaselines": {
+        "gundam-exvs": 9
       },
       "businessHours": "10:00〜23:30",
       "floor": "3F",
@@ -1343,9 +1665,9 @@
       "attributeSources": {
         "payments": "user-report"
       },
-      "note": "GiGO 西葛西 Issue #262 @Hiv-altermanOB(SNS提供=確定・お礼可): 営業10:00〜翌1:00・フロア(イニブ)2階・喫煙所あり・録画台(イニブ)なし・配信台(イニブ)なし。2026-07-03 追加報告（Issue #279, SNS未記入・未確認）で決済手段を追加。他項目は既存admin確認値と一致のため据え置き。Issue #419 @Hiv_altermanOB(SNS提供=確定・お礼可): イニブ台数11(筐体10台+ライブモニター1台、公式12台との差分1台の内訳は不明)。営業時間/フロア/喫煙所/決済/録画台/配信台は既報と一致のため据え置き。",
-      "updatedAt": "2026-08-27",
-      "remarks": "イニブは筐体10台＋ライブモニター1台の計11台稼働を確認しています（公式表記12台との差分1台の内訳は不明です）。",
+      "note": "GiGO 西葛西 Issue #262 @Hiv-altermanOB(SNS提供=確定・お礼可): 営業10:00〜翌1:00・フロア(イニブ)2階・喫煙所あり・録画台(イニブ)なし・配信台(イニブ)なし。2026-07-03 追加報告（Issue #279, SNS未記入・未確認）で決済手段を追加。他項目は既存admin確認値と一致のため据え置き。Issue #419 @Hiv_altermanOB(SNS提供=確定・お礼可): イニブ台数11(筐体10台+ライブモニター1台、公式12台との差分1台の内訳は不明)。営業時間/フロア/喫煙所/決済/録画台/配信台は既報と一致のため据え置き。 Issue #561 @Hiv_altermanOB(SNS提供=確定・お礼可): 録画台(イニブ)あり（旧値: なし→新報告を採用、12/1録画機設置）。Issue #563（SNS未記入・未確認）: 12/3更新で録画機2台（ターミナル接続1+筐体直結1）、他項目は既存値と一致のため据置。",
+      "updatedAt": "2026-12-05",
+      "remarks": "イニブは筐体10台＋ライブモニター1台の計11台稼働を確認しています（公式表記12台との差分1台の内訳は不明です）。録画機は2台設置されています（ターミナル接続1台、筐体直結1台）。筐体直結の録画機はゲーム音のみの録画が可能で、通常は配信台でしか撮れないトレーニングモードの撮影に向くとの報告があります。",
       "businessHours": "10:00〜翌1:00",
       "floorByGame": {
         "gundam-exvs": "2階"
@@ -1363,8 +1685,11 @@
       "machineCounts": {
         "gundam-exvs": 11
       },
+      "countBaselines": {
+        "gundam-exvs": 12
+      },
       "hasRecordingByGame": {
-        "gundam-exvs": "no"
+        "gundam-exvs": "yes"
       },
       "hasStreamingByGame": {
         "gundam-exvs": "no"
@@ -1377,6 +1702,9 @@
       "remarks": "イニブは稼働中のゲーム筐体6台＋ライブモニター1台の構成です（公式表記の7台はモニター込みの数）。",
       "machineCounts": {
         "gundam-exvs": 6
+      },
+      "countBaselines": {
+        "gundam-exvs": 7
       },
       "businessHours": "10:00〜24:00",
       "floorByGame": {
@@ -1395,6 +1723,9 @@
       "updatedAt": "2026-07-02",
       "machineCounts": {
         "gundam-exvs": 2
+      },
+      "countBaselines": {
+        "gundam-exvs": 4
       },
       "smoking": "no",
       "hasRecordingByGame": {
@@ -1434,6 +1765,9 @@
       "machineCounts": {
         "gundam-exvs": 10
       },
+      "countBaselines": {
+        "gundam-exvs": 11
+      },
       "hasRecordingByGame": {
         "gundam-exvs": "yes"
       },
@@ -1458,6 +1792,9 @@
       "businessHours": "10:00〜21:00",
       "machineCounts": {
         "gundam-exvs": 8
+      },
+      "countBaselines": {
+        "gundam-exvs": 10
       },
       "floorByGame": {
         "gundam-exvs": "3F"
@@ -1499,6 +1836,9 @@
       "updatedAt": "2026-07-03",
       "machineCounts": {
         "gundam-exvs": 8
+      },
+      "countBaselines": {
+        "gundam-exvs": 10
       },
       "hasStreamingByGame": {
         "gundam-exvs": "yes"
@@ -1554,6 +1894,9 @@
       "machineCounts": {
         "gundam-exvs": 4
       },
+      "countBaselines": {
+        "gundam-exvs": 5
+      },
       "hasStreamingByGame": {
         "gundam-exvs": "no"
       }
@@ -1566,10 +1909,17 @@
       "machineCounts": {
         "gundam-exvs": 8
       },
+      "countBaselines": {
+        "gundam-exvs": 9
+      },
       "floorByGame": {
         "gundam-exvs": "1F"
       },
-      "payments": ["交通系IC（Suica/PASMOなど）", "PayPay", "楽天ペイ"],
+      "payments": [
+        "交通系IC（Suica/PASMOなど）",
+        "PayPay",
+        "楽天ペイ"
+      ],
       "hasRecordingByGame": {
         "gundam-exvs": "no"
       },
@@ -1585,6 +1935,10 @@
       "machineCounts": {
         "jojo-ls": 6,
         "gundam-exvs": 12
+      },
+      "countBaselines": {
+        "jojo-ls": 6,
+        "gundam-exvs": 14
       },
       "businessHours": "09:00〜23:30",
       "floor": "2F",
@@ -1604,6 +1958,9 @@
       "updatedAt": "2026-07-12",
       "machineCounts": {
         "jojo-ls": 3
+      },
+      "countBaselines": {
+        "jojo-ls": 7
       },
       "hasRecordingByGame": {
         "jojo-ls": "no"
@@ -1712,7 +2069,17 @@
         "gundam-exvs": "地下1階"
       },
       "smoking": "no",
-      "payments": ["iD", "nanaco", "楽天ペイ", "PayPay", "交通系IC（Suica/PASMOなど）", "d払い", "WAON", "LINE Pay", "QUICPay"],
+      "payments": [
+        "iD",
+        "nanaco",
+        "楽天ペイ",
+        "PayPay",
+        "交通系IC（Suica/PASMOなど）",
+        "d払い",
+        "WAON",
+        "LINE Pay",
+        "QUICPay"
+      ],
       "hasRecordingByGame": {
         "gundam-exvs": "no"
       },
@@ -1751,6 +2118,9 @@
       "updatedAt": "2026-07-21",
       "machineCounts": {
         "gundam-exvs": 8
+      },
+      "countBaselines": {
+        "gundam-exvs": 9
       },
       "businessHours": "10:00〜24:00",
       "floorByGame": {
@@ -1824,6 +2194,9 @@
       "machineCounts": {
         "gundam-exvs": 4
       },
+      "countBaselines": {
+        "gundam-exvs": 5
+      },
       "smoking": "yes",
       "hasRecordingByGame": {
         "gundam-exvs": "no"
@@ -1851,6 +2224,9 @@
       "updatedAt": "2026-08-01",
       "machineCounts": {
         "jojo-ls": 1
+      },
+      "countBaselines": {
+        "jojo-ls": 0
       }
     },
     "f805dfe8e425": {
@@ -1952,9 +2328,16 @@
       "machineCounts": {
         "gundam-exvs": 6
       },
+      "countBaselines": {
+        "gundam-exvs": 8
+      },
       "businessHours": "09:00〜23:00",
       "smoking": "no",
-      "payments": ["交通系IC（Suica/PASMOなど）", "WAON", "iD"],
+      "payments": [
+        "交通系IC（Suica/PASMOなど）",
+        "WAON",
+        "iD"
+      ],
       "hasRecordingByGame": {
         "jojo-ls": "no",
         "gundam-exvs": "no"
@@ -1971,6 +2354,9 @@
       "remarks": "イニブは筐体4台＋ライブモニター1台です（公式表記の5台はモニター込みの数）。ライブモニターはUSBメモリ・外付けHDDで録画可能です。",
       "machineCounts": {
         "gundam-exvs": 4
+      },
+      "countBaselines": {
+        "gundam-exvs": 5
       },
       "businessHours": "11:00〜24:00",
       "floor": "2階",
@@ -1992,7 +2378,15 @@
       "businessHours": "10:00〜23:30",
       "floor": "4階",
       "smoking": "yes",
-      "payments": ["PayPay", "nanaco", "楽天ペイ", "iD", "WAON", "交通系IC（Suica/PASMOなど）", "d払い"],
+      "payments": [
+        "PayPay",
+        "nanaco",
+        "楽天ペイ",
+        "iD",
+        "WAON",
+        "交通系IC（Suica/PASMOなど）",
+        "d払い"
+      ],
       "hasRecordingByGame": {
         "gundam-exvs": "yes"
       },
@@ -2097,7 +2491,9 @@
         "gundam-exvs": "3F"
       },
       "smoking": "yes",
-      "payments": ["交通系IC（Suica/PASMOなど）"],
+      "payments": [
+        "交通系IC（Suica/PASMOなど）"
+      ],
       "hasRecordingByGame": {
         "gundam-exvs": "no"
       },
@@ -2131,6 +2527,9 @@
       "machineCounts": {
         "gundam-exvs": 12
       },
+      "countBaselines": {
+        "gundam-exvs": 13
+      },
       "businessHours": "9:00〜24:00",
       "floorByGame": {
         "gundam-exvs": "B1F"
@@ -2150,12 +2549,24 @@
       "machineCounts": {
         "gundam-exvs": 6
       },
+      "countBaselines": {
+        "gundam-exvs": 7
+      },
       "businessHours": "9:30〜22:30",
       "floorByGame": {
         "gundam-exvs": "B1F"
       },
       "smoking": "no",
-      "payments": ["交通系IC（Suica/PASMOなど）", "iD", "nanaco", "WAON", "楽天ペイ", "d払い", "QUICPay", "PayPay"],
+      "payments": [
+        "交通系IC（Suica/PASMOなど）",
+        "iD",
+        "nanaco",
+        "WAON",
+        "楽天ペイ",
+        "d払い",
+        "QUICPay",
+        "PayPay"
+      ],
       "hasRecordingByGame": {
         "gundam-exvs": "no"
       },
@@ -2170,6 +2581,9 @@
       "remarks": "イニブの録画はターミナルからのみ利用できます。",
       "machineCounts": {
         "gundam-exvs": 4
+      },
+      "countBaselines": {
+        "gundam-exvs": 5
       },
       "businessHours": "9:00〜23:00",
       "floorByGame": {
@@ -2190,6 +2604,9 @@
       "machineCounts": {
         "gundam-exvs": 8
       },
+      "countBaselines": {
+        "gundam-exvs": 9
+      },
       "businessHours": "9:30〜22:30",
       "floorByGame": {
         "gundam-exvs": "B1F"
@@ -2208,6 +2625,9 @@
       "updatedAt": "2026-10-09",
       "machineCounts": {
         "jojo-ls": 2
+      },
+      "countBaselines": {
+        "jojo-ls": 3
       },
       "businessHours": "12:00〜21:00",
       "floor": "2階",
@@ -2231,6 +2651,9 @@
       "machineCounts": {
         "gundam-exvs": 14
       },
+      "countBaselines": {
+        "gundam-exvs": 16
+      },
       "businessHours": "09:00〜24:00",
       "floor": "2番街2階",
       "smoking": "no",
@@ -2250,6 +2673,10 @@
       "machineCounts": {
         "jojo-ls": 2,
         "gundam-exvs": 6
+      },
+      "countBaselines": {
+        "jojo-ls": 2,
+        "gundam-exvs": 7
       },
       "businessHours": "10:00〜23:00",
       "smoking": "yes",
@@ -2318,6 +2745,10 @@
         "jojo-ls": 2,
         "gundam-exvs": 20
       },
+      "countBaselines": {
+        "jojo-ls": 2,
+        "gundam-exvs": 24
+      },
       "businessHours": "9:00〜24:00",
       "floor": "3F",
       "smoking": "yes",
@@ -2336,6 +2767,9 @@
       "updatedAt": "2026-10-09",
       "machineCounts": {
         "gundam-exvs": 8
+      },
+      "countBaselines": {
+        "gundam-exvs": 10
       },
       "businessHours": "10:00〜23:00",
       "floorByGame": {
@@ -2368,6 +2802,9 @@
       "machineCounts": {
         "gundam-exvs": 0
       },
+      "countBaselines": {
+        "gundam-exvs": 5
+      },
       "hasRecordingByGame": {
         "gundam-exvs": "no"
       },
@@ -2382,6 +2819,10 @@
       "machineCounts": {
         "jojo-ls": 3,
         "gundam-exvs": 12
+      },
+      "countBaselines": {
+        "jojo-ls": 3,
+        "gundam-exvs": 13
       },
       "businessHours": "10:00〜23:00",
       "floor": "3F",
@@ -2412,6 +2853,9 @@
       "remarks": "イニブは8台中4台が稼働停止中です。",
       "machineCounts": {
         "gundam-exvs": 8
+      },
+      "countBaselines": {
+        "gundam-exvs": 9
       },
       "businessHours": "14:00〜24:00",
       "floorByGame": {
@@ -2444,6 +2888,9 @@
       "machineCounts": {
         "gundam-exvs": 5
       },
+      "countBaselines": {
+        "gundam-exvs": 5
+      },
       "businessHours": "9:00〜24:00",
       "floorByGame": {
         "gundam-exvs": "4F"
@@ -2457,9 +2904,9 @@
       }
     },
     "51044bf6a18e": {
-      "source": "user-report",
-      "note": "彦根パスカ Issue #518 (SNS未記入=未確認): 営業時間13:00〜24:00・フロア2F（ワンフロア）・喫煙所あり・録画台/配信台は両タイトルともなし。",
-      "updatedAt": "2026-11-03",
+      "source": "admin",
+      "note": "彦根パスカ Issue #518 (SNS未記入=未確認): 営業時間13:00〜24:00・フロア2F（ワンフロア）・喫煙所あり・録画台/配信台は両タイトルともなし。 Issue #571（SNS提供=確定・メンション不可）: ジョジョ3台・イニブ4台（筐体4台+ライブモニター1台、公式5→4）・営業13:00〜24:00・フロア2F（ワンフロア）・喫煙所あり・録画台/配信台なし（#518と一致、確定に更新）。",
+      "updatedAt": "2026-12-11",
       "businessHours": "13:00〜24:00",
       "floor": "2F（ワンフロア）",
       "smoking": "yes",
@@ -2470,6 +2917,15 @@
       "hasStreamingByGame": {
         "jojo-ls": "no",
         "gundam-exvs": "no"
+      },
+      "remarks": "イニブは筐体4台＋ライブモニター1台です。",
+      "machineCounts": {
+        "jojo-ls": 3,
+        "gundam-exvs": 4
+      },
+      "countBaselines": {
+        "jojo-ls": 3,
+        "gundam-exvs": 5
       }
     },
     "28949d9702d5": {
@@ -2488,6 +2944,9 @@
       "closed": true,
       "machineCounts": {
         "gundam-exvs": 0
+      },
+      "countBaselines": {
+        "gundam-exvs": 7
       }
     },
     "07c125dc30cf": {
@@ -2506,6 +2965,9 @@
       "businessHours": "10:00〜24:00",
       "machineCounts": {
         "jojo-ls": 0
+      },
+      "countBaselines": {
+        "jojo-ls": 3
       }
     },
     "1d5eb4f03924": {
@@ -2527,6 +2989,110 @@
       "hasRecordingByGame": {
         "gundam-exvs": "yes"
       }
+    },
+    "a3345c644127": {
+      "source": "admin",
+      "businessHours": "10:00〜24:00",
+      "floorByGame": {
+        "gundam-exvs": "6F"
+      },
+      "smoking": "no",
+      "machineCounts": {
+        "gundam-exvs": 9
+      },
+      "countBaselines": {
+        "gundam-exvs": 9
+      },
+      "hasRecordingByGame": {
+        "gundam-exvs": "yes"
+      },
+      "hasStreamingByGame": {
+        "gundam-exvs": "no"
+      },
+      "remarks": "イニブは筐体8台＋ターミナル1台の計9台です。録画機は直近（1〜2か月以内）に追加されたようです。",
+      "note": "ラウンドワンスタジアムダイバーシティ東京プラザ Issue #560 @Hiv_altermanOB(SNS提供=確定・お礼可): イニブ9台(筐体8+ターミナル1)・営業10:00〜24:00・フロア6F・喫煙所なし・録画台(イニブ)あり・配信台(イニブ)なし。",
+      "updatedAt": "2026-12-05"
+    },
+    "4abedbaa3687": {
+      "source": "user-report",
+      "remarks": "筐体が撤去されたとの報告があります（未確認）。",
+      "note": "GiGO 調布 Issue #558（SNS未記入・未確認）: 閉店・移設報告「撤去」のみ。詳細不明のため閉店フラグ・台数は据置、remarksのみ。",
+      "updatedAt": "2026-12-05"
+    },
+    "3a1c5006d51a": {
+      "source": "admin",
+      "businessHours": "10:00〜24:00",
+      "floorByGame": {
+        "gundam-exvs": "ワンフロア"
+      },
+      "smoking": "yes",
+      "machineCounts": {
+        "gundam-exvs": 4
+      },
+      "countBaselines": {
+        "gundam-exvs": 5
+      },
+      "hasRecordingByGame": {
+        "gundam-exvs": "no"
+      },
+      "hasStreamingByGame": {
+        "gundam-exvs": "no"
+      },
+      "remarks": "イニブは4台＋ライブモニター1台です。",
+      "note": "GiGO 武生 Issue #555 @KELENMYE(SNS提供=確定・お礼不可): イニブ4台+ライブモニター1台(公式5)・営業10:00〜24:00・フロアワンフロア・喫煙所あり・録画台/配信台(イニブ)なし。",
+      "updatedAt": "2026-12-05"
+    },
+    "15221ecd6288": {
+      "source": "user-report",
+      "businessHours": "9:00〜24:00",
+      "floorByGame": {
+        "gundam-exvs": "4F"
+      },
+      "smoking": "no",
+      "hasRecordingByGame": {
+        "gundam-exvs": "yes"
+      },
+      "hasStreamingByGame": {
+        "gundam-exvs": "yes"
+      },
+      "note": "イミグランデ溝口2 Issue #549（SNS未記入・未確認）: 営業9:00〜24:00・フロア(イニブ)4F・喫煙所なし・録画台/配信台(イニブ)あり。",
+      "updatedAt": "2026-12-05"
+    },
+    "c618ee9dbaba": {
+      "source": "user-report",
+      "floorByGame": {
+        "gundam-exvs": "3F"
+      },
+      "hasRecordingByGame": {
+        "gundam-exvs": "yes"
+      },
+      "hasStreamingByGame": {
+        "gundam-exvs": "no"
+      },
+      "note": "アピナ八王子みなみ野 Issue #547（SNS未記入・未確認）: フロア(イニブ)3F・録画台(イニブ)あり・配信台(イニブ)なし。",
+      "updatedAt": "2026-12-05"
+    },
+    "8dcaeca955a3": {
+      "source": "user-report",
+      "businessHours": "10:00〜23:00",
+      "floor": "2F",
+      "machineCounts": {
+        "jojo-ls": 4,
+        "gundam-exvs": 4
+      },
+      "countBaselines": {
+        "jojo-ls": 7,
+        "gundam-exvs": 6
+      },
+      "remarks": "店舗の営業は23:00まで（土曜は23:30まで）。ラスサバは22:15まで（土曜は23:15まで）の稼働です。",
+      "note": "エースレーン堅田 Issue #545（SNS未記入・未確認）: ラスサバ4台・イニブ4台・営業10:00〜23:00・フロア2F。ラスサバの稼働時間差は remarks に記載。",
+      "updatedAt": "2026-12-05"
+    },
+    "43071c154a7a": {
+      "source": "user-report",
+      "note": "ピンクパンサー土浦 Issue #574（SNS未記入=未確認）: 閉店・移設の報告。詳細（時期・移設先）不明のため closed は立てず remarks のみ。",
+      "updatedAt": "2026-12-11",
+      "remarks": "閉店または移設したとの情報があります。"
     }
   }
 }
