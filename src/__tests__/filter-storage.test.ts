@@ -81,7 +81,14 @@ describe('saveFilter', () => {
 
 const SAMPLE_FILTER: StoreFilter = {
   address: { region: '関東', prefectures: ['東京都'], cities: ['新宿区'], wards: [] },
-  facility: { minMachines: 3, hasStreaming: true, hasRecording: false, hasSmoking: true, openOnly: true },
+  facility: {
+    minMachines: 3,
+    hasStreaming: true,
+    hasRecording: false,
+    hasSmoking: true,
+    openOnly: true,
+    hasUnlimited: true,
+  },
   completeness: 'poor',
 }
 
@@ -289,7 +296,14 @@ describe('buildStoreFilterQueryUrl / parseStoreFilterFromSearch の往復', () =
   it('設備・充実度を全部入れても戻る', () => {
     const filter = withFilter({
       address: { region: '関東', prefectures: ['東京都'], cities: ['新宿区'] },
-      facility: { minMachines: 4, hasStreaming: true, hasRecording: true, hasSmoking: true, openOnly: true },
+      facility: {
+        minMachines: 4,
+        hasStreaming: true,
+        hasRecording: true,
+        hasSmoking: true,
+        openOnly: true,
+        hasUnlimited: true,
+      },
       completeness: 'poor',
     })
     expect(roundTrip(filter)).toEqual(filter)

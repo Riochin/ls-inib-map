@@ -102,6 +102,7 @@ function sanitizeFacility(raw: unknown): FacilityFilter {
     hasRecording: o.hasRecording === true,
     hasSmoking: o.hasSmoking === true,
     openOnly: o.openOnly === true,
+    hasUnlimited: o.hasUnlimited === true,
   }
 }
 
@@ -155,6 +156,7 @@ export const STORE_FILTER_QUERY_PARAMS = {
   hasRecording: 'rec',
   hasSmoking: 'smoke',
   openOnly: 'open',
+  hasUnlimited: 'unlimited',
   completeness: 'info',
 } as const
 
@@ -166,6 +168,7 @@ const FACILITY_FLAG_PARAMS = [
   ['hasRecording', STORE_FILTER_QUERY_PARAMS.hasRecording],
   ['hasSmoking', STORE_FILTER_QUERY_PARAMS.hasSmoking],
   ['openOnly', STORE_FILTER_QUERY_PARAMS.openOnly],
+  ['hasUnlimited', STORE_FILTER_QUERY_PARAMS.hasUnlimited],
 ] as const
 const FLAG_ON = '1'
 
@@ -218,6 +221,7 @@ export function parseStoreFilterFromSearch(search: string, index: AddressIndex):
     hasRecording: false,
     hasSmoking: false,
     openOnly: false,
+    hasUnlimited: false,
   }
   for (const [field, key] of FACILITY_FLAG_PARAMS) {
     facility[field] = params.get(key) === FLAG_ON
