@@ -249,7 +249,8 @@ function AboutPage({ onOpenFeedback }: { onOpenFeedback?: () => void }) {
       <h2 className="text-lg text-gray-800 mb-1" style={HEADING_FONT_STYLE}>このサイトについて</h2>
       <p className="text-xs text-gray-500 mb-1 leading-snug">{APP_INTRO}</p>
       <p className="mb-3">
-        <a href="/about" className="text-xs font-semibold text-purple-700 hover:underline">
+        {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- /about は静的生成の別ページ。モーダルからは素の<a>で通常の遷移にする */}
+        <a href="/about"className="text-xs font-semibold text-purple-700 hover:underline">
           このサイトについて詳しく見る →
         </a>
       </p>

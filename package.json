@@ -7,7 +7,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint src",
+    "lint": "oxlint src",
     "test": "vitest run",
     "test:watch": "vitest",
     "generate:icons": "node scripts/generate-app-icons.mjs"
@@ -29,15 +29,13 @@
     "@types/node": "^26.6.11",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
-    "eslint": "^9.39.4",
-    "eslint-config-next": "^16.5.0",
-    "eslint-plugin-jsx-a11y": "6.10.2",
     "node-html-parser": "^9.0.10",
+    "oxlint": "^1.97.0",
     "postcss": "^8.5.34",
     "sharp": "^0.35.6",
     "tailwindcss": "^4.3.5",
     "tsx": "^4.23.15",
-    "typescript": "^6.0.3",
+    "typescript": "^7.0.2",
     "vitest": "^5.1.2"
   }
 }

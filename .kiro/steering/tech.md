@@ -6,7 +6,7 @@
 
 ## コア技術
 
-- **言語**: TypeScript
+- **言語**: TypeScript 7（Go 版 tsc。型チェックは `tsc --noEmit`、`next build` も手元の tsc CLI を呼ぶ）
 - **フレームワーク**: Next.js (App Router)
 - **ホスティング**: Vercel
 - **地図API**: Google Maps JavaScript API（またはスマホUXに優れた代替）
@@ -23,8 +23,8 @@
 - 店舗データに明確な型定義
 
 ### コード品質
-- ESLint + Prettier
-- Next.js推奨の設定に準拠
+- lint は oxlint（設定は `.oxlintrc.json`）。Next.js 推奨・React Compiler 系・jsx-a11y 推奨のルールを使う（ESLint からの移行、ADR-0012）
+- 抑止コメントは既存の `eslint-disable-next-line <ルール名> -- 理由` の書き方をそのまま使う（oxlint も読む）
 
 ## 開発環境
 
