@@ -3091,8 +3091,52 @@
     "43071c154a7a": {
       "source": "user-report",
       "note": "ピンクパンサー土浦 Issue #574（SNS未記入=未確認）: 閉店・移設の報告。詳細（時期・移設先）不明のため closed は立てず remarks のみ。",
-      "updatedAt": "2026-12-11",
+      "updatedAt": "2026-12-13",
       "remarks": "閉店または移設したとの情報があります。"
+    },
+    "0b4e6f1d1241": {
+      "source": "admin",
+      "machineCounts": {
+        "gundam-exvs": 5
+      },
+      "countBaselines": {
+        "gundam-exvs": 5
+      },
+      "businessHours": "10:00〜23:30",
+      "floorByGame": {
+        "gundam-exvs": "B1F"
+      },
+      "smoking": "yes",
+      "hasRecordingByGame": {
+        "gundam-exvs": "no"
+      },
+      "hasStreamingByGame": {
+        "gundam-exvs": "no"
+      },
+      "note": "アドアーズ浅草 Issue #578（SNS提供=確定）: イニブ5台（筐体4台+ターミナル1台）・営業10:00〜23:30・フロアB1F・喫煙所あり・録画台/配信台(イニブ)なし。",
+      "updatedAt": "2026-12-13"
+    },
+    "49abfe60fffe": {
+      "source": "admin",
+      "machineCounts": {
+        "gundam-exvs": 5
+      },
+      "countBaselines": {
+        "gundam-exvs": 5
+      },
+      "businessHours": "10:00〜翌1:00",
+      "floorByGame": {
+        "gundam-exvs": "1F"
+      },
+      "smoking": "no",
+      "hasRecordingByGame": {
+        "gundam-exvs": "no"
+      },
+      "hasStreamingByGame": {
+        "gundam-exvs": "no"
+      },
+      "note": "タイトーステーション浅草 Issue #577（SNS提供=確定）: イニブ5台（筐体4台+ターミナル1台）・営業10:00〜翌1:00・フロア1F・喫煙所なし・録画台/配信台(イニブ)なし。",
+      "updatedAt": "2026-12-13"
     }
   }
 }
