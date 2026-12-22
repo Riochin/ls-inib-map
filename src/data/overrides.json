@@ -3093,6 +3093,69 @@
       "note": "ピンクパンサー土浦 Issue #574（SNS未記入=未確認）: 閉店・移設の報告。詳細（時期・移設先）不明のため closed は立てず remarks のみ。",
       "updatedAt": "2026-12-11",
       "remarks": "閉店または移設したとの情報があります。"
+    },
+    "6fe505beea3c": {
+      "source": "user-report",
+      "note": "GiGO 我孫子 Issue #595（SNS未記入=未確認）: 「閉店しました」の報告。単独の未確認報告のため closed は立てず remarks のみ。",
+      "updatedAt": "2026-12-21",
+      "remarks": "閉店したとの情報があります。"
+    },
+    "78e4de4638b9": {
+      "source": "user-report",
+      "note": "namco大阪日本橋 Issue #594（SNS未記入=未確認）: ラスサバの配信台あり・無制限台あり。",
+      "updatedAt": "2026-12-21",
+      "hasStreamingByGame": {
+        "jojo-ls": "yes"
+      },
+      "hasUnlimitedByGame": {
+        "jojo-ls": "yes"
+      }
+    },
+    "0b4e6f1d1241": {
+      "source": "admin",
+      "note": "アドアーズ浅草 Issue #578（SNS ID提供あり=確定）: イニブ5台・10:00〜23:30・B1F・喫煙所あり・録画台/配信台なし。",
+      "updatedAt": "2026-12-21",
+      "machineCounts": {
+        "gundam-exvs": 5
+      },
+      "countBaselines": {
+        "gundam-exvs": 5
+      },
+      "businessHours": "10:00〜23:30",
+      "floorByGame": {
+        "gundam-exvs": "B1F"
+      },
+      "smoking": "yes",
+      "hasRecordingByGame": {
+        "gundam-exvs": "no"
+      },
+      "hasStreamingByGame": {
+        "gundam-exvs": "no"
+      },
+      "remarks": "イニブは筐体4台＋ターミナル1台。"
+    },
+    "49abfe60fffe": {
+      "source": "admin",
+      "note": "タイトーステーション浅草 Issue #577（SNS ID提供あり=確定）: イニブ5台・10:00〜翌1:00・1F・喫煙所なし・録画台/配信台なし。",
+      "updatedAt": "2026-12-21",
+      "machineCounts": {
+        "gundam-exvs": 5
+      },
+      "countBaselines": {
+        "gundam-exvs": 5
+      },
+      "businessHours": "10:00〜翌1:00",
+      "floorByGame": {
+        "gundam-exvs": "1F"
+      },
+      "smoking": "no",
+      "hasRecordingByGame": {
+        "gundam-exvs": "no"
+      },
+      "hasStreamingByGame": {
+        "gundam-exvs": "no"
+      },
+      "remarks": "イニブは筐体4台＋ターミナル1台。"
     }
   }
 }
