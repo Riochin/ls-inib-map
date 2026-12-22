@@ -43,3 +43,4 @@
 | [0011](0011-descriptive-patch-pr-titles.md) | 告知なしの PR は、番号ではなく中身の分かる名前を付ける | Accepted | 2026-12-11 |
 | [0012](0012-replace-eslint-with-oxlint-and-adopt-typescript-7.md) | lint を oxlint に置き換え、TypeScript 7 へ同時に上げる | Accepted | 2026-12-11 |
 | [0013](0013-modal-as-native-dialog.md) | モーダルは `<dialog>` の `showModal()` で作り、背景クリックだけ自前で判定する | Accepted | 2026-12-11 |
+| [0014](0014-auto-diagnose-ci-failures.md) | CI 失敗の原因は別ワークフローで Claude に調べさせ、Issue へのコメントだけに留める | Accepted | 2026-12-22 |

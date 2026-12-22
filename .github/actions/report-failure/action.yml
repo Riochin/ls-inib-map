@@ -47,6 +47,19 @@ runs:
         details=$(printf -- '- 実行ログ: %s\n- ワークフロー: `%s`\n- ref: `%s`\n- コミット: `%s`\n- イベント: `%s`' \
           "$run_url" "$GITHUB_WORKFLOW" "$GITHUB_REF_NAME" "$GITHUB_SHA" "$GITHUB_EVENT_NAME")
 
+        # Claude Action が落ちたときの理由は標準ログに出ない（show_full_output: false）ので、
+        # 実行結果ファイルから拾って載せる。ファイルが無い・壊れている・Claude は成功していた場合は何も足さない
+        claude_error=$(jq -r '
+          [.[] | select(.type == "result")] | last | select(.is_error == true)
+          | (.result // ((.errors // []) | map(tostring) | join(" / ")))
+          | tostring | gsub("[\\r\\n`]+"; " ") | .[0:500]' \
+          "${RUNNER_TEMP:-/tmp}/claude-execution-output.json" 2>/dev/null || true)
+        if [ -n "$claude_error" ]; then
+          # ログにも残す（diagnose-failure がここから読む）。% はワークフローコマンドのエスケープ
+          echo "::error::Claude のエラー: ${claude_error//%/%25}"
+          details=$(printf -- '%s\n- Claude のエラー: `%s`' "$details" "$claude_error")
+        fi
+
         if [ -n "$existing" ]; then
           gh issue comment "$existing" --body "$(printf '🔁 再発しました。\n\n%s\n\n%s' "$message" "$details")"
           echo "既存Issue #$existing にコメントしました"
