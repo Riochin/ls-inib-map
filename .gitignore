@@ -27,3 +27,7 @@ next-env.d.ts
 
 # ユーザー報告自動反映ワークフローの中間ファイル（PR本文の Closes 行組み立て用・コミットしない）
 reflected-issues.txt
+
+# 失敗の自動調査ワークフローの中間ファイル（ログと調査結果・コミットしない）
+ci-failure/
+diagnosis.md
