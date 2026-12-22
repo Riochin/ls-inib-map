@@ -151,33 +151,25 @@ jobs:
           pnpm exec tsc --noEmit
           pnpm exec tsx scripts/validate-overrides.ts
 
-      # Claude が書いた reflected-issues.txt から PR 本文（Closes 行つき）を組み立てる。
-      # ファイルが無い/空＝反映できた Issue が無い → PR を作らない。
+      # PR 本文（変更の表・ツイートの要否・Closes 行）は Claude に書かせず、編集前後の差分から作る。
+      # reflected-issues.txt が無い/空＝反映できた Issue が無い → PR を作らない。
       - name: PR本文を生成
         id: body
         if: steps.scan.outputs.count != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          if [ ! -s reflected-issues.txt ]; then
+          if ! grep -q '[0-9]' reflected-issues.txt 2>/dev/null; then
             echo "反映できた Issue がありません。PR はスキップします。"
             echo "has_reflected=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
+          gh issue list --label "ユーザー報告" --state all --limit 1000 \
+            --json number,url,title,body > "$RUNNER_TEMP/reports.json"
+          pnpm exec tsx scripts/report-pr-body.ts \
+            --base "$RUNNER_TEMP/overrides-base.json" --reports "$RUNNER_TEMP/reports.json" \
+            --issues reflected-issues.txt --out "$RUNNER_TEMP/pr-body.md"
           echo "has_reflected=true" >> "$GITHUB_OUTPUT"
-          {
-            echo 'body<<PR_BODY_EOF'
-            echo 'アプリ内「情報を提供」フォームからのユーザー報告を自動反映した差分です。'
-            echo ''
-            echo '- 反映先: `src/data/overrides.json`'
-            echo '- 生成: Claude Code Action（OAuth）/ 検証: `tsc` + `validate-overrides`'
-            echo '- 内容を確認のうえマージしてください。マージで対象 Issue が自動クローズされ、Vercel 本番デプロイが発火します。'
-            echo ''
-            echo '## 反映した報告'
-            while IFS= read -r n; do
-              n=$(echo "$n" | tr -dc '0-9')
-              [ -n "$n" ] && echo "Closes #${n}"
-            done < reflected-issues.txt
-          } >> "$GITHUB_OUTPUT"
-          echo 'PR_BODY_EOF' >> "$GITHUB_OUTPUT"
 
       - name: 差分があればPRを作成
         if: steps.scan.outputs.count != '0' && steps.body.outputs.has_reflected == 'true'
@@ -190,7 +182,7 @@ jobs:
           branch: auto/reflect-user-reports
           delete-branch: true
           title: 'fix(overrides): ユーザー報告を自動反映'
-          body: ${{ steps.body.outputs.body }}
+          body-path: ${{ runner.temp }}/pr-body.md
 
       - name: 失敗したらIssueを作成
         if: failure()
