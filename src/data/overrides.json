@@ -3156,6 +3156,31 @@
         "gundam-exvs": "no"
       },
       "remarks": "イニブは筐体4台＋ターミナル1台。"
+    },
+    "793e1a794ab2": {
+      "source": "user-report",
+      "note": "タロフォフォ Issue #603 (SNS未記入=未確認): 2026年11月に閉店との報告。イニブ0台。stores.json 側は delisted 済み。",
+      "updatedAt": "2026-12-23",
+      "remarks": "2026年11月に閉店したとの報告があります。",
+      "closed": true,
+      "machineCounts": {
+        "gundam-exvs": 0
+      },
+      "countBaselines": {
+        "gundam-exvs": 7
+      }
+    },
+    "2e4bc845a58d": {
+      "source": "admin",
+      "note": "人類遊び研究所・山形H棟 Issue #601 (SNS提供あり=確定、メンション不可): 該当地番は電子機器製造会社の工場でゲームセンターは無く、開発用ダミー店舗と推察との報告。伝聞のため closed は立てず台数0のみ。営業時間/フロアは「備考欄参照」で値なし。stores.json 側は delisted 済み。",
+      "updatedAt": "2026-12-23",
+      "remarks": "該当地番にゲームセンターは無いとの報告があります。",
+      "machineCounts": {
+        "gundam-exvs": 0
+      },
+      "countBaselines": {
+        "gundam-exvs": 3
+      }
     }
   }
 }
