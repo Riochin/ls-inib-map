@@ -3181,6 +3181,18 @@
       "countBaselines": {
         "gundam-exvs": 3
       }
+    },
+    "9bced433a87c": {
+      "source": "user-report",
+      "note": "Issue #605 (SNS未記入=user-report): namcoウイングベイ小樽。営業時間・ラスサバフロア・ラスサバ録画台。",
+      "updatedAt": "2026-12-26",
+      "businessHours": "10:00〜20:00",
+      "floorByGame": {
+        "jojo-ls": "3F"
+      },
+      "hasRecordingByGame": {
+        "jojo-ls": "yes"
+      }
     }
   }
 }
