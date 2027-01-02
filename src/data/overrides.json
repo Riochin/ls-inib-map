@@ -1650,14 +1650,26 @@
     },
     "a11206eebf81": {
       "source": "admin",
-      "note": "アミューズメントエース津田沼 Issue #266 @hasikure_jojols(SNS提供=確定・お礼可): 録画台(ラスサバ)あり(SDカード/USB両対応)・配信台(ラスサバ)なし。",
-      "updatedAt": "2026-07-01",
+      "note": "アミューズメントエース津田沼 Issue #266 @hasikure_jojols(SNS提供=確定・お礼可): 録画台(ラスサバ)あり(SDカード/USB両対応)・配信台(ラスサバ)なし。 Issue #610 @yFK30GJhEy40736(SNS提供=確定・お礼可): 営業時間・喫煙所なし・録画台(イニブ)あり・配信台(イニブ)なし・クレジットサービス/貸切(両ゲーム)なし。録画台(ラスサバ)/配信台(ラスサバ)は既報と一致のため据え置き。",
+      "updatedAt": "2027-01-02",
       "remarks": "ラスサバの録画台はSDカード・USBどちらにも対応しています。",
       "hasRecordingByGame": {
-        "jojo-ls": "yes"
+        "jojo-ls": "yes",
+        "gundam-exvs": "yes"
       },
       "hasStreamingByGame": {
-        "jojo-ls": "no"
+        "jojo-ls": "no",
+        "gundam-exvs": "no"
+      },
+      "businessHours": "9:00〜24:00（年末のみ〜翌1:00）",
+      "smoking": "no",
+      "creditServiceByGame": {
+        "jojo-ls": "no",
+        "gundam-exvs": "no"
+      },
+      "rentalByGame": {
+        "jojo-ls": "no",
+        "gundam-exvs": "no"
       }
     },
     "bec54e3f62ad": {
@@ -3192,6 +3204,20 @@
       },
       "hasRecordingByGame": {
         "jojo-ls": "yes"
+      }
+    },
+    "30ee0a020e46": {
+      "source": "user-report",
+      "note": "ゲームマインズ Issue #608 (SNS未記入=user-report): フロア(イニブ)2F・録画台(イニブ)なし・配信台(イニブ)なし。",
+      "updatedAt": "2027-01-02",
+      "floorByGame": {
+        "gundam-exvs": "2F"
+      },
+      "hasRecordingByGame": {
+        "gundam-exvs": "no"
+      },
+      "hasStreamingByGame": {
+        "gundam-exvs": "no"
       }
     }
   }
